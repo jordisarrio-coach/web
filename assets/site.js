@@ -1,7 +1,7 @@
 (() => {
   const PAGES = [
     ['index.html', 'Inicio'],
-    ['programa.html', 'Programa 1:1'],
+    ['programa.html', 'Programa'],
     ['resultados.html', 'Resultados'],
     ['sobre-mi.html', 'Sobre mí'],
     ['recursos.html', 'Recursos gratis'],
@@ -19,13 +19,13 @@
   hd.className = 'hd';
   hd.innerHTML = `<div class="w"><a class="logo" href="index.html"><img src="assets/logo-blanco.png" alt="" width="36" height="36">Jordi Sarrió</a>
     <nav class="nav" aria-label="Principal">${PAGES.map(([f, t]) => `<a href="${f}"${cur(f)}>${t}</a>`).join('')}</nav>
-    <a class="btn" href="aplicar.html">Aplicar<i>${arrow}</i></a>
+    <a class="btn" href="aplicar.html">Empieza<i>${arrow}</i></a>
     <button class="mbtn" aria-expanded="false" aria-controls="mm"><b></b>Menú</button></div>`;
   document.body.prepend(hd);
 
   const mm = document.createElement('div');
   mm.className = 'mm'; mm.id = 'mm';
-  mm.innerHTML = PAGES.concat([['aplicar.html', 'Aplicar']]).map(([f, t], i) =>
+  mm.innerHTML = PAGES.concat([['aplicar.html', 'Empieza']]).map(([f, t], i) =>
     `<a class="big" href="${f}"${cur(f)}><span style="transition-delay:${120 + i * 55}ms">${t}</span></a>`).join('') +
     `<div class="foot"><span>Programa 1:1 de pérdida de grasa</span><a class="tlink" href="https://www.instagram.com/jordisarrio_coach/">@jordisarrio_coach</a></div>`;
   hd.after(mm);

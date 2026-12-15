@@ -180,3 +180,18 @@ body.menu .hd.onlight .logo,body.menu .hd.onlight .mbtn{color:#f4f4f2}
 body.menu .hd.onlight .logo img{filter:none}
 body.menu .hd.onlight .mbtn{background:rgba(255,255,255,.08)}
 body.menu .hd.onlight::before{opacity:0}
+/* ===== iPhone realista reutilizable ===== */
+.iph{--w:200px;position:relative;width:var(--w);aspect-ratio:9/19.5;border-radius:calc(var(--w)*.19);padding:calc(var(--w)*.042);background:linear-gradient(150deg,#4a4a4d 0%,#1b1b1d 22%,#0b0b0c 60%,#3a3a3d 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 2px #050505,0 50px 80px -30px rgba(0,0,0,.95)}
+.iph::before,.iph::after{content:"";position:absolute;width:calc(var(--w)*.016);border-radius:3px;background:linear-gradient(#55555a,#2a2a2d)}
+.iph::before{right:calc(var(--w)*-.014);top:30%;height:15%}
+.iph::after{left:calc(var(--w)*-.014);top:21%;height:8%;box-shadow:0 calc(var(--w)*.2) 0 #3a3a3d}
+.iph .scr{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.15);overflow:hidden;background:#000}
+.iph .scr::before{content:"";position:absolute;inset:0 0 auto;height:18%;background:linear-gradient(rgba(0,0,0,.5),transparent);z-index:1}
+.iph .scr img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.iph .isl{position:absolute;top:calc(var(--w)*.035);left:50%;transform:translateX(-50%);width:calc(var(--w)*.3);height:calc(var(--w)*.085);border-radius:99px;background:#000;z-index:3}
+.iph .sb{position:absolute;top:calc(var(--w)*.047);left:calc(var(--w)*.1);right:calc(var(--w)*.085);display:flex;justify-content:space-between;align-items:center;z-index:2;color:#fff;font:600 calc(var(--w)*.062)/1 -apple-system,"SF Pro Text",Archivo,sans-serif}
+.iph .sb svg{height:calc(var(--w)*.055);width:auto}
+.iph .hb{position:absolute;left:50%;bottom:calc(var(--w)*.03);transform:translateX(-50%);width:34%;height:max(2px,calc(var(--w)*.014));border-radius:9px;background:rgba(255,255,255,.85);z-index:2}
+.iph .tag{position:absolute;left:50%;bottom:calc(var(--w)*.1);transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:calc(var(--w)*.03);padding:calc(var(--w)*.035) calc(var(--w)*.07);border-radius:99px;background:rgba(14,14,14,.8);border:1px solid rgba(255,255,255,.16);color:#f4f4f2;font:600 max(8px,calc(var(--w)*.06))/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.iph .tag svg{width:1.25em;height:1.25em;flex:none}
+.iph.af .tag{background:rgba(244,244,242,.95);border-color:transparent;color:#070707}

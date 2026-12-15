@@ -6,9 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sobre mí · Jordi Sarrió</title>
 <meta name="claude:search" content="Página sobre mí de un coach de pérdida de grasa: retrato con fondo amarillo, historia en capítulos con fotos que cambian al hacer scroll (flaco, 91 kg, 75 kg) y formación. Fondo negro premium.">
-<meta name="description" content="Quién es Jordi Sarrió: de chico flaco a 91 kg y a 75 kg definido. Por qué ayuda a otros a perder grasa.">
+<meta name="description" content="Quién es Jordi Sarrió: de chico flaco a 91 kg, a 75 kg definido y hoy 91 kg con mucho más músculo. Por qué ayuda a otros a perder grasa.">
 <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1797345854">
+<link rel="stylesheet" href="assets/site.css?v=1797359555">
 <style>
 .ph .w{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,5vw,80px);align-items:center}
 .ph .por{justify-self:center;width:min(440px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 50px 120px -40px rgba(255,243,83,.4)}
@@ -17,8 +17,17 @@
 .chap{padding:clamp(60px,8vw,100px) 0}
 .chap .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,120px)}
 .pics{position:sticky;top:110px;align-self:start;aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:#111}
-.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;opacity:0;transform:scale(1.06);transition:opacity .8s var(--ease),transform 1.2s var(--ease)}
-.pics img.on{opacity:1;transform:none}
+.pics{box-shadow:0 50px 90px -40px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+.pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;clip-path:inset(0 0 100% 0);transform:scale(1.15);transition:clip-path 1s var(--ease),transform 1.6s var(--ease)}
+.pics img.on{clip-path:inset(0 0 0 0);transform:none;z-index:1}
+.pics img.was{clip-path:inset(0 0 0 0);transform:none}
+.pics::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.75));z-index:2;pointer-events:none}
+.pics .ghost{position:absolute;left:22px;bottom:4px;z-index:3;font-size:clamp(90px,10vw,150px);line-height:1;color:#f4f4f2}
+.pics .ghost::after{content:"kg";font-size:.25em;margin-left:6px;color:#bdbdb8}
+.pics .ghost.age::after{content:"años"}
+.pics .rail{position:absolute;right:16px;top:16px;z-index:3;display:grid;gap:6px}
+.pics .rail span{font:12px/1 Anton,sans-serif;padding:7px 9px;border-radius:99px;background:rgba(10,10,10,.6);color:#8a8a85;transition:background .4s,color .4s;text-align:center}
+.pics .rail span.on{background:#f4f4f2;color:#070707}
 .txt .mimg{display:none}
 .txt section{min-height:70vh;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
 .txt .num{font-size:clamp(90px,12vw,180px);line-height:.85;color:var(--t1)}
@@ -45,11 +54,12 @@
 </section>
 <section class="chap">
   <div class="w">
-    <div class="pics" aria-hidden="true"><img class="on" src="assets/jordi-flaco.webp" alt=""><img src="assets/jordi-91kg.webp" alt=""><img src="assets/jordi-75kg.webp" alt=""></div>
+    <div class="pics" aria-hidden="true"><img class="on" src="assets/jordi-flaco.webp" alt=""><img src="assets/jordi-volumen.webp" alt=""><img src="assets/jordi-75kg.webp" alt=""><img src="assets/jordi-hoy.webp" alt=""><b class="ghost num" id="ghost">18</b><div class="rail"><span class="on">18</span><span>91</span><span>75</span><span>91</span></div></div>
     <div class="txt">
       <section data-i="0"><img class="mimg" src="assets/jordi-flaco.webp" alt="" loading="lazy"><div class="num">18</div><h3>El chico flaco</h3><p>Con unos 18 años iba al gimnasio sin planificación, sin contar series y sin saber la técnica.</p><p>Comía poco y sin estrategia: no sabía cuadrar macros, cuántas comidas hacer ni qué comer. Pasaban los meses y no cambiaba nada.</p></section>
-      <section data-i="1"><img class="mimg" src="assets/jordi-91kg.webp" alt="" loading="lazy"><div class="num">91</div><h3>Pasado de grasa</h3><p>Conseguí ponerme fuerte, pero con un volumen sucio. Llegó un punto en que ya no ganaba músculo: solo grasa.</p><p>Cansado, hinchado y sin gustarme al mirarme al espejo. Estaba justo donde hoy están muchos de mis asesorados.</p></section>
+      <section data-i="1"><img class="mimg" src="assets/jordi-volumen.webp" alt="" loading="lazy"><div class="num">91</div><h3>Pasado de grasa</h3><p>Conseguí ponerme fuerte, pero con un volumen sucio. Llegó un punto en que ya no ganaba músculo: solo grasa.</p><p>Cansado, hinchado y sin gustarme al mirarme al espejo. Estaba justo donde hoy están muchos de mis asesorados.</p></section>
       <section data-i="2"><img class="mimg" src="assets/jordi-75kg.webp" alt="" loading="lazy"><div class="num">75</div><h3>Lo que lo cambió todo</h3><p>Me formé como un friki en entrenamiento y alimentación, y lo apliqué en mí. Bajé de 91 a 75 kg en unos 5–6 meses.</p><p>Ese sistema es el que hoy uso con cada persona que entra en el programa.</p></section>
+      <section data-i="3"><img class="mimg" src="assets/jordi-hoy.webp" alt="" loading="lazy"><div class="num">91</div><h3>Hoy: más fuerte que nunca</h3><p>Vuelvo a pesar 91 kg, lo mismo que en mi peor momento, pero con un físico que no tiene nada que ver: mucho más músculo, más fuerza y más energía que nunca.</p><p>La báscula marca lo mismo. Lo que cambió es saber exactamente qué hacer. Y eso es lo que te enseño.</p></section>
     </div>
   </div>
 </section>
@@ -57,8 +67,8 @@
   <div class="w">
     <p class="q" id="q">Quiero ahorrarte el tiempo que yo perdí, que no pases por lo que pasé y que vuelvas a gustarte cuando te miras al espejo.</p>
     <div class="meta">
-      <div class="fade"><b>Formación</b><p>Estudio el último curso del grado en Ciencias de la Actividad Física y del Deporte en la Universitat de València.</p></div>
-      <div class="fade" data-d="1"><b>Cómo trabajo</b><p>Pocas personas a la vez, revisión cada semana y un plan que se adapta a tu vida, no al revés.</p></div>
+      <div class="fade"><b>Formación</b><p>He estudiado Ciencias de la Actividad Física y del Deporte en la Universitat de València.</p></div>
+      <div class="fade" data-d="1"><b>Cómo trabajo</b><p>Ofrezco plazas limitadas para darte el mejor servicio posible y la máxima atención 1:1 hasta que llegues a tu objetivo. Revisión cada semana y un plan que se adapta a tu vida, no al revés.</p></div>
     </div>
   </div>
 </section>
@@ -66,7 +76,7 @@
   <img class="mark" src="assets/logo-blanco.png" alt="" style="filter:invert(1)">
   <div class="w">
     <h2 class="display lines"><span class="ln"><span>Tu turno.</span></span></h2>
-    <p class="fade">Trabajo con pocas personas a la vez para revisar a cada una de verdad. Cuéntame de dónde partes y te escribo yo.</p>
+    <p class="fade">Ofrezco plazas limitadas para darte el mejor servicio posible y la máxima atención 1:1 hasta que llegues a tu objetivo. Cuéntame de dónde partes y te escribo yo.</p>
     <a class="btn dark fade" data-d="1" href="aplicar.html">Pedir mi plaza<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
   </div>
 </section>
@@ -74,7 +84,7 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/site.js?v=1797345854"></script>
+<script src="assets/site.js?v=1797359555"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
@@ -87,7 +97,11 @@ const {reduce}=window.SITE;const g=window.gsap;
   col.style.setProperty('--mx',(p.x*100)+'%');col.style.setProperty('--my',(p.y*100)+'%');col.style.setProperty('--r',R+'px');requestAnimationFrame(loop)};
  if(!reduce)requestAnimationFrame(loop);else col.style.setProperty('--r','0px');}
 const imgs=[...document.querySelectorAll('.pics img')];
-const set=i=>imgs.forEach((m,j)=>m.classList.toggle('on',j===i));
+const ghost=document.getElementById('ghost'),rail=[...document.querySelectorAll('.pics .rail span')],VALS=[18,91,75,91];let cur=0;
+const set=i=>{if(i===cur)return;imgs.forEach((m,j)=>{m.classList.toggle('was',j===cur);m.classList.toggle('on',j===i)});rail.forEach((r,j)=>r.classList.toggle('on',j===i));
+  ghost.classList.toggle('age',i===0);const from=VALS[cur],to=VALS[i];cur=i;
+  if(g){const o={v:from};g.to(o,{v:to,duration:.9,ease:'expo.out',onUpdate:()=>ghost.textContent=Math.round(o.v)})}else ghost.textContent=to};
+ghost.classList.add('age');
 const secs=[...document.querySelectorAll('.txt section')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)set(+e.target.dataset.i)}),{rootMargin:'-45% 0px -45% 0px'});
 secs.forEach(s=>io.observe(s));
@@ -97,7 +111,10 @@ q.innerHTML=q.textContent.split(' ').map(w=>`<span class="w2">${w}</span>`).join
 addEventListener('site:ready',()=>{
   if(!g||reduce){q.querySelectorAll('.w2').forEach(s=>s.style.color='#f4f4f2');return}
   g.to(q.querySelectorAll('.w2'),{color:'#f4f4f2',stagger:.1,ease:'none',scrollTrigger:{trigger:q,start:'top 75%',end:'bottom 45%',scrub:true}});
-  secs.forEach(s=>g.from(s.children,{y:40,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 75%'}}));
+  secs.forEach(s=>g.from(s.querySelectorAll(':scope>:not(.mimg)'),{y:40,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 75%'}}));
+  g.utils.toArray('.txt .mimg').forEach(m=>g.fromTo(m,{clipPath:'inset(30% 10% 30% 10% round 24px)',scale:1.1},{clipPath:'inset(0% 0% 0% 0% round 24px)',scale:1,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:m,start:'top 85%'}}));
+  g.utils.toArray('.txt .num').forEach(n=>{const v=+n.textContent,o={v:0};g.to(o,{v,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:n,start:'top 80%'},onUpdate:()=>n.textContent=Math.round(o.v)})});
+  g.from('.why .meta>div',{y:40,opacity:0,stagger:.12,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.why .meta',start:'top 85%'}});
 });
 }
 </script>

@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Web premium de un programa online 1:1 de pérdida de grasa, estilo web de piloto de Fórmula 1 y de póster de cine. Portada gris claro con el nombre enorme y la persona recortada que, al bajar, se vuelve negra con un efecto de máscara que se revela con el cursor; línea de cambio de peso que se dibuja sola; collage de antes y después que se ordena con el scroll.">
 <meta name="description" content="Programa 1:1 de 6 meses para perder grasa y quitarte la barriga sin vivir en el gimnasio ni comer aburrido. Fuerza, alimentación flexible y revisión cada semana.">
 <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1797345854">
+<link rel="stylesheet" href="assets/site.css?v=1797359555">
 <style>
 /* ===== portada: piloto → detrás del cambio ===== */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--lt);color:var(--k)}
@@ -62,32 +62,23 @@
 .season{position:relative;background:var(--k);padding:clamp(100px,12vw,170px) 0 clamp(80px,10vw,130px);overflow:hidden}
 .shead{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
 .shead .lede{justify-self:end;max-width:40ch;color:var(--t2)}
-.circuit{position:relative;aspect-ratio:2/1;margin:clamp(150px,17vw,250px) 0 clamp(150px,17vw,250px)}
-.circuit svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.circuit .base{stroke:#1f1f1f;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
-.circuit .draw{stroke:var(--t1);stroke-width:3;fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.circuit .glow{stroke:var(--t1);stroke-width:12;fill:none;opacity:.07;vector-effect:non-scaling-stroke}
-.pt{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:grid;justify-items:center;gap:8px;opacity:0;text-align:center}
-.pt i{width:14px;height:14px;border-radius:50%;background:var(--k);box-shadow:0 0 0 2px var(--t1)}
-.pt.hot i{background:var(--y);box-shadow:0 0 0 2px var(--y),0 0 0 8px rgba(255,243,83,.12)}
-.pt figure{margin:0;width:clamp(96px,12vw,190px);aspect-ratio:3/4;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -16px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.12)}
-.pt figure img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.pt b{font:clamp(24px,2.6vw,42px)/1 Anton,sans-serif;text-transform:uppercase}
-.pt small{font-size:12px;color:var(--t3);margin-top:-6px;white-space:nowrap}
-.pt.top{transform:translate(-50%,calc(-100% + 7px))}
-.pt.top figure{order:-1}
-.pt.bot{transform:translate(-50%,-7px)}
-.pt.bot figure{order:9}
-.srow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:24px}
-.srow b{display:block;font:clamp(40px,4.6vw,72px)/1 Anton,sans-serif;text-transform:uppercase}
-.srow span{font-size:14px;color:var(--t3)}
-.scheme{font-size:12px;color:#5a5a55;margin-top:-90px;margin-bottom:60px}
-@media(max-width:900px){.shead{grid-template-columns:1fr}.shead .lede{justify-self:start}.srow{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .circuit{aspect-ratio:1/2.1;margin:50px 0 40px}
-  .pt,.pt.top,.pt.bot{left:var(--mx);top:var(--my);transform:translate(-7px,-7px);grid-template-columns:auto auto 1fr;grid-template-areas:"i f b" "i f s";column-gap:16px;row-gap:4px;justify-items:start;text-align:left;align-items:start}
-  .pt i{grid-area:i}.pt figure{grid-area:f;width:clamp(110px,34vw,150px)}.pt b{grid-area:b;align-self:end}.pt small{grid-area:s;margin:0}
-  .scheme{margin:0 0 40px}}
-.circuit .mob{display:none}@media(max-width:900px){.circuit .dsk{display:none}.circuit .mob{display:block}}
+.trend{position:relative;height:clamp(100px,11vw,150px);margin:clamp(40px,5vw,64px) 0 14px}
+.trend svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trend .base{stroke:#1f1f1f;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+.trend .draw{stroke:var(--t1);stroke-width:3;fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.trend .dot{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--k);box-shadow:0 0 0 2px var(--t1);font:13px/1 Anton,sans-serif;letter-spacing:.04em}
+.trend .dot.hot{background:var(--y);color:var(--k);box-shadow:0 0 0 2px var(--y),0 0 0 10px rgba(255,243,83,.12)}
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.phases li{display:grid;justify-items:center;text-align:center;gap:6px}
+.phases .no{font:12px/1 Anton,sans-serif;letter-spacing:.16em;color:var(--t3);margin-bottom:8px}
+.phases figure{margin:0 0 12px;width:min(100%,200px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -18px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.1)}
+.phases figure img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.phases b{font:clamp(30px,3vw,48px)/1 Anton,sans-serif;text-transform:uppercase}
+.phases small{font-size:13px;color:var(--t3);max-width:22ch}
+.phases .hot b{color:var(--y)}
+.scheme{font-size:12px;color:#5a5a55;margin-top:30px}
+@media(max-width:900px){.shead{grid-template-columns:1fr}.shead .lede{justify-self:start}
+  .phases{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.trend .dot{width:30px;height:30px;font-size:11px}}
 
 /* ===== collage que se ordena ===== */
 .collage{position:relative;background:var(--k);height:100svh;overflow:hidden}
@@ -130,7 +121,7 @@
 .pv.food{background:#161616}
 .pv.food img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .pv.food img.on{opacity:1}
-.pv .cnt{position:absolute;right:12px;top:12px;z-index:2;font:12px/1 Anton,sans-serif;letter-spacing:.06em;padding:7px 10px;border-radius:99px;background:rgba(10,10,10,.7);color:var(--t1)}
+.pv .cnt{position:absolute;right:14px;top:12px;z-index:2;font:11px/1 Anton,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .pv figcaption{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:16px}
 .pv.sup,.pv.inv{padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 80% at 80% 0%,#1d1d1d,#0e0e0e)}
 .pv.sup ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -157,8 +148,18 @@
 .week ul{list-style:none;margin:36px 0 40px;padding:0}
 .week li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
 .week li b{font-weight:600}.week li span{color:var(--t2)}
-.chat{position:relative;justify-self:center;width:min(360px,100%);border-radius:44px;padding:10px;background:#000;box-shadow:0 0 0 1px #2a2a2a,0 60px 120px -40px rgba(255,255,255,.08)}
-.chat .scr{border-radius:36px;background:#0f1418;overflow:hidden}
+.chat{position:relative;justify-self:center;width:min(350px,100%);border-radius:58px;padding:12px;background:linear-gradient(150deg,#55555a 0%,#1c1c1e 18%,#0b0b0c 55%,#3c3c40 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25),inset 0 0 0 3px #050505,0 70px 120px -40px rgba(0,0,0,.9),0 0 80px -20px rgba(255,255,255,.06)}
+.chat::before,.chat::after{content:"";position:absolute;width:3px;border-radius:3px;background:linear-gradient(#5a5a5f,#2a2a2d)}
+.chat::before{right:-3px;top:27%;height:13%}
+.chat::after{left:-3px;top:20%;height:7%;box-shadow:0 60px 0 #3c3c40,0 0 0 0 transparent}
+.chat .scr{position:relative;border-radius:46px;background:#0f1418;overflow:hidden}
+.chat .isl{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:104px;height:30px;border-radius:99px;background:#000;z-index:3}
+.chat .sb{position:absolute;top:16px;left:30px;right:24px;display:flex;justify-content:space-between;align-items:center;z-index:2;font:600 14px/1 -apple-system,"SF Pro Text",Archivo,sans-serif;color:#fff}
+.chat .sb svg{height:11px;width:auto}
+.chat .hb{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:120px;height:5px;border-radius:9px;background:rgba(255,255,255,.85);z-index:2}
+.chat .bar2{padding-top:54px!important}
+.m small svg{width:16px;height:10px;margin-left:4px;vertical-align:-1px}
+.m.jo small svg{color:#5fb0f0}.m.me small svg{color:#9fd3ff}
 .chat .bar2{display:flex;align-items:center;gap:12px;padding:44px 18px 14px;background:#151c21;border-bottom:1px solid #1e272d}
 .chat .av{width:38px;height:38px;border-radius:50%;background:#000;display:grid;place-items:center;box-shadow:0 0 0 1px #333}
 .chat .av img{width:22px}
@@ -169,7 +170,7 @@
 .m.me{justify-self:end;background:#2b5278;border-bottom-right-radius:6px}
 .m.jo{background:#1d262c;border-bottom-left-radius:6px}
 .m.jo b{display:block;color:var(--y);font-size:13px;margin-bottom:2px}
-.chat figcaption{text-align:center;font-size:12px;color:var(--t3);margin-top:16px}
+.chat figcaption{position:absolute;left:0;right:0;top:calc(100% + 16px);text-align:center;font-size:12px;color:var(--t3);margin-top:16px}
 @media(max-width:900px){.week .w{grid-template-columns:1fr}.week li{grid-template-columns:120px 1fr}}
 </style>
 </head>
@@ -195,7 +196,7 @@
 
   <div class="side fade" data-d="2">
     <p class="rt">Sin dietas<br>extremas.<br><span>Ni vivir en<br>el gimnasio.</span></p>
-    <a class="btn dark" href="aplicar.html">Aplicar<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+    <a class="btn dark" href="aplicar.html">Empieza<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
   </div>
   <aside class="card" id="card">
     <div class="pp"><img src="assets/cw/c05a.webp" alt="Asesorado antes"><img src="assets/cw/c05b.webp" alt="Asesorado después"></div>
@@ -210,21 +211,17 @@
       <h2 class="h2 lines"><span class="ln"><span>Mi cambio</span></span><span class="ln"><span>hasta ahora</span></span></h2>
       <p class="lede fade">Antes de ayudar a nadie, cometí todos los errores. Entrené sin plan, comí sin estrategia y me pasé con un volumen sucio. Así me di la vuelta.</p>
     </div>
-    <div class="circuit" id="circuit">
-      <svg class="dsk" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M50 400 C 170 400, 230 110, 350 110 S 530 400, 650 400 S 830 110, 950 110"/><path class="glow" d="M50 400 C 170 400, 230 110, 350 110 S 530 400, 650 400 S 830 110, 950 110"/><path class="draw" d="M50 400 C 170 400, 230 110, 350 110 S 530 400, 650 400 S 830 110, 950 110"/></svg>
-      <svg class="mob" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true"><path class="base" d="M80 6 L80 470"/><path class="glow" d="M80 6 L80 470"/><path class="draw" d="M80 6 L80 470"/></svg>
-      <div class="pt bot" style="--x:5%;--y:80%;--mx:8%;--my:2%" data-at=".02"><i></i><b>Flaco</b><small>18 años</small><figure><img src="assets/jordi-flaco.webp" alt="Jordi con 18 años, delgado" loading="lazy"></figure></div>
-      <div class="pt top" style="--x:35%;--y:22%;--mx:8%;--my:27%" data-at=".33"><figure><img src="assets/jordi-volumen.webp" alt="Jordi con 91 kg en volumen" loading="lazy"></figure><b>91 kg</b><small>volumen sucio</small><i></i></div>
-      <div class="pt bot" style="--x:65%;--y:80%;--mx:8%;--my:52%" data-at=".66"><i></i><b>75 kg</b><small>definido</small><figure><img src="assets/jordi-75kg.webp" alt="Jordi con 75 kg, definido" loading="lazy"></figure></div>
-      <div class="pt hot top" style="--x:95%;--y:22%;--mx:8%;--my:77%" data-at=".97"><figure><img src="assets/jordi-hoy.webp" alt="Jordi hoy, 91 kg con mucho más músculo" loading="lazy"></figure><b>91 kg</b><small>hoy · otro físico</small><i></i></div>
+    <div class="trend" id="trend" aria-hidden="true">
+      <svg viewBox="0 0 1000 200" preserveAspectRatio="none"><path class="base" d="M125 172 C 230 172, 270 32, 375 32 S 520 118, 625 118 S 770 32, 875 32"/><path class="draw" d="M125 172 C 230 172, 270 32, 375 32 S 520 118, 625 118 S 770 32, 875 32"/></svg>
+      <span class="dot" style="left:12.5%;top:86%">01</span><span class="dot" style="left:37.5%;top:16%">02</span><span class="dot" style="left:62.5%;top:59%">03</span><span class="dot hot" style="left:87.5%;top:16%">04</span>
     </div>
-    <p class="scheme">Esquema, no a escala.</p>
-  </div>
-  <div class="w srow">
-    <div class="fade"><b>91 kg</b><span>en volumen sucio</span></div>
-    <div class="fade" data-d="1"><b>−16 kg</b><span>de grasa en 5–6 meses</span></div>
-    <div class="fade" data-d="2"><b>75 kg</b><span>definido</span></div>
-    <div class="fade" data-d="3"><b>91 kg</b><span>hoy, con mucho más músculo</span></div>
+    <ol class="phases">
+      <li><span class="no">01</span><figure><img src="assets/jordi-flaco.webp" alt="Jordi con 18 años, delgado" loading="lazy"></figure><b>Flaco</b><small>18 años</small></li>
+      <li><span class="no">02</span><figure><img src="assets/jordi-volumen.webp" alt="Jordi con 91 kg en volumen" loading="lazy"></figure><b>91 kg</b><small>volumen sucio</small></li>
+      <li><span class="no">03</span><figure><img src="assets/jordi-75kg.webp" alt="Jordi con 75 kg, definido" loading="lazy"></figure><b>75 kg</b><small>definido · −16 kg en 5–6 meses</small></li>
+      <li class="hot"><span class="no">04</span><figure><img src="assets/jordi-hoy.webp" alt="Jordi hoy, 91 kg con mucho más músculo" loading="lazy"></figure><b>91 kg</b><small>hoy · mismo peso, otro físico</small></li>
+    </ol>
+    <p class="scheme">Esquema del peso, no a escala.</p>
   </div>
 </section>
 
@@ -240,9 +237,9 @@
     <div class="head"><h2 class="h2 lines"><span class="ln"><span>Cuatro pilares</span></span><span class="ln"><span class="y">Cero extremos</span></span></h2><p class="fade">Nada de dietas imposibles ni de vivir en el gimnasio. Un sistema que encaja en tu vida y que puedes mantener cuando acabemos.</p></div>
     <ol class="pil">
       <li><span class="n">01</span><h3>Entrenamiento de fuerza</h3><p>3–4 entrenos a la semana con progresión de verdad. Cada serie tiene un porqué.</p>
-        <figure class="pv"><video src="assets/fuerza.mp4" poster="assets/fuerza-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Jordi entrenando espalda en el gimnasio"></video><span class="chip">Semana 6 · jalón <b>+5 kg</b></span></figure></li>
+        <figure class="pv"><video src="assets/fuerza.mp4" poster="assets/fuerza-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Jordi entrenando: una repetición de seis ejercicios"></video></figure></li>
       <li><span class="n">02</span><h3>Alimentación flexible</h3><p>Comes lo que te gusta, cuadrado a tu objetivo, con opciones equivalentes para no aburrirte.</p>
-        <figure class="pv food" aria-label="Fotos reales de mis comidas, cheat meals incluidos"><img src="assets/food/f07.webp" alt="" loading="lazy"><img src="assets/food/f02.webp" alt="" loading="lazy"><img src="assets/food/f11.webp" alt="" loading="lazy"><img src="assets/food/f09.webp" alt="" loading="lazy"><img src="assets/food/f14.webp" alt="" loading="lazy"><img src="assets/food/f01.webp" alt="" loading="lazy"><img src="assets/food/f04.webp" alt="" loading="lazy"><img src="assets/food/f16.webp" alt="" loading="lazy"><img src="assets/food/f12.webp" alt="" loading="lazy"><img src="assets/food/f08.webp" alt="" loading="lazy"><img src="assets/food/f05.webp" alt="" loading="lazy"><img src="assets/food/f10.webp" alt="" loading="lazy"><img src="assets/food/f13.webp" alt="" loading="lazy"><img src="assets/food/f03.webp" alt="" loading="lazy"><img src="assets/food/f06.webp" alt="" loading="lazy"><img src="assets/food/f15.webp" alt="" loading="lazy"><span class="chip">Comida real · <b>cheat meals</b> incluidos</span><span class="cnt">01/16</span></figure></li>
+        <figure class="pv food" aria-label="Fotos reales de mis comidas, cheat meals incluidos"><img src="assets/food/f07.webp" alt="" loading="lazy"><img src="assets/food/f02.webp" alt="" loading="lazy"><img src="assets/food/f11.webp" alt="" loading="lazy"><img src="assets/food/f09.webp" alt="" loading="lazy"><img src="assets/food/f14.webp" alt="" loading="lazy"><img src="assets/food/f01.webp" alt="" loading="lazy"><img src="assets/food/f04.webp" alt="" loading="lazy"><img src="assets/food/f16.webp" alt="" loading="lazy"><img src="assets/food/f12.webp" alt="" loading="lazy"><img src="assets/food/f08.webp" alt="" loading="lazy"><img src="assets/food/f05.webp" alt="" loading="lazy"><img src="assets/food/f10.webp" alt="" loading="lazy"><img src="assets/food/f13.webp" alt="" loading="lazy"><img src="assets/food/f03.webp" alt="" loading="lazy"><img src="assets/food/f06.webp" alt="" loading="lazy"><img src="assets/food/f15.webp" alt="" loading="lazy"><span class="cnt">01/16</span></figure></li>
       <li><span class="n">03</span><h3>Suplementación</h3><p>Solo lo que tiene evidencia y te sirve. Ni un euro en humo.</p>
         <figure class="pv sup"><figcaption>¿Merece la pena?</figcaption><ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#fff353"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" fill="none" stroke="#070707" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Creatina</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#fff353"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" fill="none" stroke="#070707" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Proteína en polvo</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#fff353"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" fill="none" stroke="#070707" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Cafeína</li><li class="no"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#555" stroke-width="1.2"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="#777" stroke-width="1.5" stroke-linecap="round"/></svg>Quemagrasas</li><li class="no"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#555" stroke-width="1.2"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="#777" stroke-width="1.5" stroke-linecap="round"/></svg>Tés detox</li></ul></figure></li>
       <li><span class="n">04</span><h3>Entreno invisible</h3><p>Descanso, estrés y pasos diarios: lo que pasa fuera del gimnasio también te hace bajar.</p>
@@ -264,13 +261,13 @@
       <a class="tlink fade" href="programa.html">Ver el programa completo →</a>
     </div>
     <figure class="chat" style="margin:0">
-      <div class="scr">
+      <div class="scr"><span class="sb"><span>20:41</span><svg viewBox="0 0 34 11" fill="#fff" aria-hidden="true"><rect x="0" y="7" width="2.6" height="4" rx=".6"/><rect x="4" y="5" width="2.6" height="6" rx=".6"/><rect x="8" y="3" width="2.6" height="8" rx=".6"/><rect x="12" y="1" width="2.6" height="10" rx=".6"/><rect x="18.5" y="1.5" width="13" height="8" rx="2.2" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="20" y="3" width="9" height="5" rx="1.2"/><rect x="32.2" y="4" width="1.3" height="3" rx=".6" fill-opacity=".5"/></svg></span><i class="isl"></i><i class="hb"></i>
         <div class="bar2"><span class="av"><img src="assets/logo-blanco.png" alt=""></span><div><b>ASESORÍA · ÁLEX</b><small>Jordi, tú</small></div></div>
         <div class="msgs" id="msgs">
-          <div class="m me">Semana 6 hecha. Cuestionario enviado. Peso medio 84,2 kg (−0,6). El finde me costó.<small>20:14</small></div>
-          <div class="m jo"><b>Jordi</b>¡Semanaza! −0,6 de media es justo el ritmo que buscamos. El finde es normal que cueste.<small>20:31</small></div>
-          <div class="m jo"><b>Jordi</b>Te he dejado en tu Excel 2 cenas nuevas para sábado y domingo. Y subimos 2,5 kg en sentadilla.<small>20:32</small></div>
-          <div class="m me">Perfecto, a por la 7.<small>20:40</small></div>
+          <div class="m me">Semana 6 hecha. Cuestionario enviado. Peso medio 84,2 kg (−0,6). El finde me costó.<small>20:14<svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Leído"><path d="M1 5.4l2.6 2.6L9.2 2"/><path d="M6.2 7.4l.6.6L12.4 2"/></svg></small></div>
+          <div class="m jo"><b>Jordi</b>¡Semanaza! −0,6 de media es justo el ritmo que buscamos. El finde es normal que cueste.<small>20:31<svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Leído"><path d="M1 5.4l2.6 2.6L9.2 2"/><path d="M6.2 7.4l.6.6L12.4 2"/></svg></small></div>
+          <div class="m jo"><b>Jordi</b>Te he dejado en tu Excel 2 cenas nuevas para sábado y domingo. Y subimos 2,5 kg en sentadilla.<small>20:32<svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Leído"><path d="M1 5.4l2.6 2.6L9.2 2"/><path d="M6.2 7.4l.6.6L12.4 2"/></svg></small></div>
+          <div class="m me">Perfecto, a por la 7.<small>20:40<svg viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Leído"><path d="M1 5.4l2.6 2.6L9.2 2"/><path d="M6.2 7.4l.6.6L12.4 2"/></svg></small></div>
         </div>
       </div>
       <figcaption>Ejemplo de revisión semanal (nombre y datos inventados)</figcaption>
@@ -293,7 +290,7 @@
   <img class="mark" src="assets/logo-blanco.png" alt="" style="filter:invert(1)">
   <div class="w">
     <h2 class="display lines"><span class="ln"><span>Tu turno<span class="dot"></span></span></span></h2>
-    <p class="fade">Trabajo con pocas personas a la vez para revisar a cada una de verdad. Cuéntame de dónde partes y te escribo yo.</p>
+    <p class="fade">Ofrezco plazas limitadas para darte el mejor servicio posible y la máxima atención 1:1 hasta que llegues a tu objetivo. Cuéntame de dónde partes y te escribo yo.</p>
     <a class="btn dark fade" data-d="1" href="aplicar.html">Pedir mi plaza<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
   </div>
 </section>
@@ -302,7 +299,7 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/site.js?v=1797345854"></script>
+<script src="assets/site.js?v=1797359555"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
@@ -360,13 +357,12 @@ addEventListener('site:ready',()=>{
     .to({},{duration:.4});
   tl.eventCallback('onUpdate',()=>g.set('#card',{pointerEvents:tl.progress()>.55?'auto':'none'}));
 
-  /* circuito: la línea se dibuja con el scroll */
-  const lines=[...document.querySelectorAll('#circuit .draw,#circuit .glow')];
-  lines.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L});
-  const pts=[...document.querySelectorAll('.pt')];
-  g.set(pts,{opacity:0});
-  g.to(lines,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#circuit',start:'top 75%',end:'bottom 65%',scrub:.8,
-    onUpdate:s=>pts.forEach(p=>{const on=s.progress>=+p.dataset.at-.03;if(on!==p._on){p._on=on;g.to(p,{opacity:on?1:0,duration:.5,ease:'expo.out'});g.fromTo(p.querySelector('figure'),{scale:on?.6:1},{scale:on?1:.6,duration:.7,ease:'expo.out'})}})}});
+  /* tendencia del peso: la línea se dibuja y las fases entran */
+  {const dl=document.querySelector('#trend .draw'),L=dl.getTotalLength();dl.style.strokeDasharray=L;dl.style.strokeDashoffset=L;
+   g.to(dl,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#trend',start:'top 85%',end:'top 35%',scrub:.6}});
+   g.from('#trend .dot',{scale:0,duration:.6,ease:'back.out(2.2)',stagger:.18,scrollTrigger:{trigger:'#trend',start:'top 75%'}});
+   g.from('.phases li',{y:70,opacity:0,duration:1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.phases',start:'top 85%'}});
+   g.utils.toArray('.phases figure img').forEach(im=>g.fromTo(im,{scale:1.2},{scale:1,ease:'none',scrollTrigger:{trigger:im,start:'top bottom',end:'bottom 40%',scrub:true}}));}
 
   /* collage disperso → ordenado */
   const pairs=g.utils.toArray('.pair');
@@ -416,7 +412,6 @@ addEventListener('site:ready',()=>{
 });
 if(reduce||!window.gsap){
   document.querySelectorAll('.pil h3').forEach(h=>h.style.color='#f4f4f2');
-  document.querySelectorAll('.pt').forEach(p=>p.style.opacity=1);
   document.getElementById('collage').style.height='auto';
   board.style.cssText='position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:300px 20px 140px';
   document.querySelectorAll('.pair').forEach(p=>p.style.position='static');

@@ -8,8 +8,19 @@
 <meta name="claude:search" content="Página de preguntas frecuentes de un programa de pérdida de grasa, agrupadas por temas en acordeones que se abren con suavidad. Fondo negro con acentos amarillos.">
 <meta name="description" content="Preguntas frecuentes sobre el programa 1:1 de pérdida de grasa: duración, entrenamiento, alimentación, precio y garantía.">
 <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1797345854">
+<link rel="stylesheet" href="assets/site.css?v=1797359555">
 <style>
+.qchat{height:clamp(380px,40vw,520px);max-width:480px!important;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 22%,#000);mask:linear-gradient(transparent,#000 22%,#000)}
+.qlist{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:12px;padding:0 16px 24px}
+.bub{max-width:82%;padding:16px 20px;border-radius:22px;font-size:clamp(15px,1.3vw,18px);line-height:1.4;box-shadow:0 20px 40px -24px rgba(0,0,0,.45)}
+.bub.q{align-self:flex-start;background:#0b0b0b;color:#f4f4f2;border-bottom-left-radius:6px;font-weight:600}
+.bub.a{align-self:flex-end;background:#fff;color:#0b0b0b;border-bottom-right-radius:6px;display:flex;gap:10px;align-items:flex-start}
+.bub.a svg{flex:none;width:20px;height:20px;margin-top:1px}
+.bub.ty{align-self:flex-end;background:#fff;padding:16px 18px;display:flex;gap:5px}
+.bub.ty i{width:7px;height:7px;border-radius:50%;background:#9a9a94;animation:td 1s infinite}
+.bub.ty i:nth-child(2){animation-delay:.15s}.bub.ty i:nth-child(3){animation-delay:.3s}
+@keyframes td{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+
 .faq{padding:0 0 clamp(100px,13vw,170px)}
 .grp{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px);padding:44px 0;border-top:1px solid var(--line)}
 .grp h2{color:var(--t1)}
@@ -37,7 +48,7 @@
       <h1 class="display lines"><span class="ln"><span>Preguntas.</span></span><span class="ln"><span><span class="y">Respuestas claras.</span></span></span></h1>
       <p class="lede fade">Lo que casi todo el mundo me pregunta antes de empezar. Si la tuya no está, me la escribes al pedir tu plaza.</p>
     </div>
-    <div class="vis qm fade" data-d="2" aria-hidden="true">?</div>
+    <div class="vis qchat fade" data-d="2" aria-hidden="true"><div class="qlist" id="ql"></div></div>
   </div>
 </section>
 <section class="faq"><div class="w"><div class="grp"><h2 class="h3 fade">El programa</h2><div><div class="qa fade"><button aria-expanded="false">¿Cuánto dura?<i></i></button><div class="an"><div><p>Seis meses. Es el tiempo que hace falta para un cambio que se vea y, sobre todo, que se quede.</p></div></div></div><div class="qa fade"><button aria-expanded="false">¿Es online del todo?<i></i></button><div class="an"><div><p>Sí. Trabajamos por Telegram, con tu Excel tipo app y videollamadas. Puedes estar en cualquier sitio.</p></div></div></div><div class="qa fade"><button aria-expanded="false">¿Es solo para hombres?<i></i></button><div class="an"><div><p>No. Funciona igual para mujeres: el plan se adapta a tu punto de partida y a tu objetivo.</p></div></div></div><div class="qa fade"><button aria-expanded="false">¿Y si no llego al objetivo?<i></i></button><div class="an"><div><p>Si has seguido el plan y no has llegado a lo que fijamos al empezar, sigo acompañándote hasta conseguirlo. Las condiciones van por escrito.</p></div></div></div></div></div><div class="grp"><h2 class="h3 fade">Entrenamiento</h2><div><div class="qa fade"><button aria-expanded="false">¿Necesito experiencia en el gimnasio?<i></i></button><div class="an"><div><p>No. Cada ejercicio tiene su vídeo de técnica y empezamos a tu nivel.</p></div></div></div><div class="qa fade"><button aria-expanded="false">¿Cuántos días tengo que entrenar?<i></i></button><div class="an"><div><p>Normalmente 3–4 días a la semana, de alrededor de una hora. Lo ajustamos a tu agenda.</p></div></div></div><div class="qa fade"><button aria-expanded="false">¿Y si tengo una lesión?<i></i></button><div class="an"><div><p>Cuéntamelo en la llamada. Si hace falta, primero lo valora un profesional sanitario y adaptamos el entrenamiento a lo que te indique.</p></div></div></div></div></div><div class="grp"><h2 class="h3 fade">Alimentación</h2><div><div class="qa fade"><button aria-expanded="false">¿Voy a tener que comer pollo y arroz?<i></i></button><div class="an"><div><p>No. Trabajamos con alimentación flexible: comidas que te gustan y varias opciones equivalentes para cada comida.</p></div></div></div><div class="qa fade"><button aria-expanded="false">¿Tengo que pesarlo todo?<i></i></button><div class="an"><div><p>Al principio te ayudará, porque aprendes rápido. Con el tiempo, cada vez menos.</p></div></div></div><div class="qa fade"><button aria-expanded="false">¿Puedo salir a cenar o tomar algo?<i></i></button><div class="an"><div><p>Claro. Aprendes a encajarlo en tu semana sin culpa y sin cargarte el progreso.</p></div></div></div></div></div><div class="grp"><h2 class="h3 fade">Precio y pago</h2><div><div class="qa fade"><button aria-expanded="false">¿Cuánto cuesta?<i></i></button><div class="an"><div><p>Depende del plan: trimestral, semestral o anual, con descuento en los más largos. Te lo explico en la llamada cuando sepa qué necesitas.</p></div></div></div><div class="qa fade"><button aria-expanded="false">¿La llamada tiene compromiso?<i></i></button><div class="an"><div><p>Ninguno. Es para conocernos y ver si el programa encaja contigo.</p></div></div></div></div></div><p class="more fade">¿No está tu pregunta? <a class="tlink" href="aplicar.html">Escríbemela al pedir tu plaza</a> y te la respondo en la llamada.</p></div></section>
@@ -45,7 +56,7 @@
   <img class="mark" src="assets/logo-blanco.png" alt="" style="filter:invert(1)">
   <div class="w">
     <h2 class="display lines"><span class="ln"><span>Tu turno.</span></span></h2>
-    <p class="fade">Trabajo con pocas personas a la vez para revisar a cada una de verdad. Cuéntame de dónde partes y te escribo yo.</p>
+    <p class="fade">Ofrezco plazas limitadas para darte el mejor servicio posible y la máxima atención 1:1 hasta que llegues a tu objetivo. Cuéntame de dónde partes y te escribo yo.</p>
     <a class="btn dark fade" data-d="1" href="aplicar.html">Pedir mi plaza<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
   </div>
 </section>
@@ -53,10 +64,17 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/site.js?v=1797345854"></script>
+<script src="assets/site.js?v=1797359555"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
+/* conversación de preguntas y respuestas en bucle */
+{const ql=document.getElementById('ql'),CK='<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#fff353"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" fill="none" stroke="#070707" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const QA=[['¿Tengo que pasar hambre?','No. Comes lo que te gusta, cuadrado a tu objetivo.'],['¿Y si no tengo mucho tiempo?','3–4 entrenos a la semana. Lo ajustamos a tu agenda.'],['¿Necesito experiencia?','No. Cada ejercicio tiene su vídeo de técnica.'],['¿Puedo salir a cenar?','Claro. Aprendes a encajarlo sin culpa.'],['¿Es solo para hombres?','No. Funciona igual para mujeres.']];
+ let i=0;const add=(cls,html)=>{const b=document.createElement('div');b.className='bub '+cls;b.innerHTML=html;ql.appendChild(b);if(g)g.from(b,{y:24,opacity:0,scale:.94,transformOrigin:cls==='q'?'0 100%':'100% 100%',duration:.6,ease:'back.out(1.6)'});while(ql.children.length>7)ql.firstChild.remove();return b};
+ const step=()=>{const [q,a]=QA[i%QA.length];i++;add('q',q);setTimeout(()=>{const t=add('ty','<i></i><i></i><i></i>');setTimeout(()=>{t.remove();add('a',CK+'<span>'+a+'</span>');setTimeout(step,1900)},1100)},700)};
+ addEventListener('site:ready',()=>setTimeout(step,600));}
+
 document.querySelectorAll('.qa button').forEach(b=>b.addEventListener('click',()=>{const q=b.parentElement,o=!q.classList.contains('open');q.classList.toggle('open',o);b.setAttribute('aria-expanded',o);setTimeout(()=>window.ScrollTrigger&&ScrollTrigger.refresh(),600)}));
 }
 </script>
