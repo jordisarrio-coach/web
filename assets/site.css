@@ -205,3 +205,19 @@ body.menu .hd.onlight::before{opacity:0}
 .iph .tag{position:absolute;left:50%;bottom:calc(var(--w)*.1);transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:calc(var(--w)*.03);padding:calc(var(--w)*.035) calc(var(--w)*.07);border-radius:99px;background:rgba(14,14,14,.8);border:1px solid rgba(255,255,255,.16);color:#f4f4f2;font:600 max(8px,calc(var(--w)*.06))/1 Archivo,sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .iph .tag svg{width:1.25em;height:1.25em;flex:none}
 .iph.af .tag{background:rgba(244,244,242,.95);border-color:transparent;color:#070707}
+/* ===== selector de idioma ===== */
+.lng{position:relative;pointer-events:auto;margin-left:auto}
+.nav+.lng{margin-left:14px}
+.lbtn{display:inline-flex;align-items:center;gap:7px;height:46px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.08);color:inherit;font:600 13px/1 Archivo,sans-serif;letter-spacing:.06em;cursor:pointer;transition:background .3s}
+.lbtn svg{width:18px;height:18px}
+.lbtn:hover{background:rgba(255,255,255,.14)}
+.lbtn:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.lmenu{position:absolute;right:0;top:calc(100% + 10px);min-width:190px;padding:8px;border-radius:18px;background:#111;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 30px 60px -20px rgba(0,0,0,.8);opacity:0;transform:translateY(-8px) scale(.97);transform-origin:top right;pointer-events:none;transition:opacity .25s,transform .35s var(--ease)}
+.lng.open .lmenu{opacity:1;transform:none;pointer-events:auto}
+.lmenu a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;color:#f4f4f2;text-decoration:none;font-size:15px}
+.lmenu a b{font:12px/1 Anton,sans-serif;letter-spacing:.08em;width:24px;color:#8a8a85}
+.lmenu a:hover{background:#1d1d1d}
+.lmenu a[aria-current]{background:#f4f4f2;color:#070707}.lmenu a[aria-current] b{color:#070707}
+.hd.onlight .lbtn{background:rgba(0,0,0,.07);color:#111}
+body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
+@media(max-width:1020px){.lng{margin-left:auto}.lng+.btn+.mbtn,.lng~.mbtn{margin-left:8px}}

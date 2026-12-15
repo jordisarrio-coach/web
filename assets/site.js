@@ -1,12 +1,14 @@
 (() => {
-  const PAGES = [
-    ['index.html', 'Inicio'],
-    ['programa.html', 'Programa'],
-    ['resultados.html', 'Resultados'],
-    ['sobre-mi.html', 'Sobre mí'],
-    ['recursos.html', 'Recursos gratis'],
-    ['preguntas.html', 'Preguntas'],
-  ];
+  const LANG = (document.documentElement.lang || 'es').slice(0, 2);
+  const B = LANG === 'es' ? '' : '../';
+  const T = {
+    es: { nav: ['Inicio', 'Programa', 'Resultados', 'Sobre mí', 'Recursos gratis', 'Preguntas'], start: 'Empieza', menu: 'Menú', close: 'Cerrar', prog: 'Programa 1:1 de pérdida de grasa', foot: 'Programa 1:1 para perder grasa y quitarte la barriga sin vivir en el gimnasio ni comer aburrido.', web: 'Web', follow: 'Sígueme', legal: 'Legal', l1: 'Aviso legal', l2: 'Privacidad', l3: 'Cookies', l4: 'Condiciones', test: 'Versión de prueba: los textos legales se publicarán revisados antes del lanzamiento.', lang: 'Idioma' },
+    en: { nav: ['Home', 'Program', 'Results', 'About me', 'Free resources', 'FAQ'], start: 'Start', menu: 'Menu', close: 'Close', prog: '1:1 fat loss program', foot: '1:1 program to lose fat and get rid of your belly without living in the gym or eating boring food.', web: 'Site', follow: 'Follow me', legal: 'Legal', l1: 'Legal notice', l2: 'Privacy', l3: 'Cookies', l4: 'Terms', test: 'Test version: the legal texts will be published, reviewed, before launch.', lang: 'Language' },
+    it: { nav: ['Home', 'Programma', 'Risultati', 'Chi sono', 'Risorse gratis', 'Domande'], start: 'Inizia', menu: 'Menu', close: 'Chiudi', prog: 'Programma 1:1 di perdita di grasso', foot: 'Programma 1:1 per perdere grasso e togliere la pancia senza vivere in palestra né mangiare noioso.', web: 'Sito', follow: 'Seguimi', legal: 'Legale', l1: 'Note legali', l2: 'Privacy', l3: 'Cookie', l4: 'Condizioni', test: 'Versione di prova: i testi legali saranno pubblicati, revisionati, prima del lancio.', lang: 'Lingua' },
+    fr: { nav: ['Accueil', 'Programme', 'Résultats', 'À propos', 'Ressources gratuites', 'Questions'], start: 'Commence', menu: 'Menu', close: 'Fermer', prog: 'Programme 1:1 de perte de graisse', foot: 'Programme 1:1 pour perdre du gras et dire adieu au ventre sans vivre à la salle ni manger triste.', web: 'Site', follow: 'Suis-moi', legal: 'Légal', l1: 'Mentions légales', l2: 'Confidentialité', l3: 'Cookies', l4: 'Conditions', test: 'Version de test : les textes légaux seront publiés, relus, avant le lancement.', lang: 'Langue' },
+  }[LANG] || null;
+  const L = T;
+  const PAGES = ['index.html', 'programa.html', 'resultados.html', 'sobre-mi.html', 'recursos.html', 'preguntas.html'].map((f, i) => [f, L.nav[i]]);
   const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const cur = f => (f === here || (here === '' && f === 'index.html')) ? ' aria-current="page"' : '';
   const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
@@ -17,34 +19,39 @@
   /* cabecera, menú y pie compartidos */
   const hd = document.createElement('header');
   hd.className = 'hd';
-  hd.innerHTML = `<div class="w"><a class="logo" href="index.html"><img src="assets/logo-blanco.png" alt="" width="36" height="36">Jordi Sarrió</a>
+  const LANGS = [['es', 'Español'], ['en', 'English'], ['it', 'Italiano'], ['fr', 'Français']];
+  const hrefFor = code => (code === 'es' ? B : B + code + '/') + here;
+  const globe = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z"/></svg>';
+  const langBox = `<div class="lng"><button class="lbtn" aria-expanded="false" aria-label="${L.lang}">${globe}<span>${LANG.toUpperCase()}</span></button><div class="lmenu" role="menu">${LANGS.map(([c, n]) => `<a role="menuitem" hreflang="${c}" lang="${c}" href="${hrefFor(c)}"${c === LANG ? ' aria-current="true"' : ''}><b>${c.toUpperCase()}</b>${n}</a>`).join('')}</div></div>`;
+  hd.innerHTML = `<div class="w"><a class="logo" href="index.html"><img src="${B}assets/logo-blanco.png" alt="" width="36" height="36">Jordi Sarrió</a>
     <nav class="nav" aria-label="Principal">${PAGES.map(([f, t]) => `<a href="${f}"${cur(f)}>${t}</a>`).join('')}</nav>
-    <a class="btn" href="aplicar.html">Empieza<i>${arrow}</i></a>
-    <button class="mbtn" aria-expanded="false" aria-controls="mm"><b></b>Menú</button></div>`;
+    ${langBox}
+    <a class="btn" href="aplicar.html">${L.start}<i>${arrow}</i></a>
+    <button class="mbtn" aria-expanded="false" aria-controls="mm"><b></b>${L.menu}</button></div>`;
   document.body.prepend(hd);
 
   const mm = document.createElement('div');
   mm.className = 'mm'; mm.id = 'mm';
-  mm.innerHTML = PAGES.concat([['aplicar.html', 'Empieza']]).map(([f, t], i) =>
+  mm.innerHTML = PAGES.concat([['aplicar.html', L.start]]).map(([f, t], i) =>
     `<a class="big" href="${f}"${cur(f)}><span style="transition-delay:${120 + i * 55}ms">${t}</span></a>`).join('') +
-    `<div class="foot"><span>Programa 1:1 de pérdida de grasa</span><a class="tlink" href="https://www.instagram.com/jordisarrio_coach/">@jordisarrio_coach</a></div>`;
+    `<div class="foot"><span>${L.prog}</span><a class="tlink" href="https://www.instagram.com/jordisarrio_coach/">@jordisarrio_coach</a></div>`;
   hd.after(mm);
   const mbtn = hd.querySelector('.mbtn');
-  const setMenu = open => { document.body.classList.toggle('menu', open); mbtn.setAttribute('aria-expanded', open); mbtn.lastChild.textContent = open ? 'Cerrar' : 'Menú'; lenis && (open ? lenis.stop() : lenis.start()); };
+  const setMenu = open => { document.body.classList.toggle('menu', open); mbtn.setAttribute('aria-expanded', open); mbtn.lastChild.textContent = open ? L.close : L.menu; lenis && (open ? lenis.stop() : lenis.start()); };
   mbtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu')));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   const ft = document.createElement('footer');
   ft.className = 'ft';
   ft.innerHTML = `<div class="w"><div class="row">
-      <div><a class="logo" href="index.html"><img src="assets/logo-blanco.png" alt="" width="36" height="36">Jordi Sarrió</a>
-        <p class="mute" style="margin-top:18px;max-width:30ch">Programa 1:1 para perder grasa y quitarte la barriga sin vivir en el gimnasio ni comer aburrido.</p></div>
-      <div><h4>Web</h4><ul>${PAGES.map(([f, t]) => `<li><a href="${f}">${t}</a></li>`).join('')}</ul></div>
-      <div><h4>Sígueme</h4><ul><li><a href="https://www.instagram.com/jordisarrio_coach/">Instagram</a></li><li><a href="https://www.youtube.com/watch?v=wG2Lw0tgRSM">YouTube</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="#legal">Aviso legal</a></li><li><a href="#legal">Privacidad</a></li><li><a href="#legal">Cookies</a></li><li><a href="#legal">Condiciones</a></li></ul></div>
+      <div><a class="logo" href="index.html"><img src="${B}assets/logo-blanco.png" alt="" width="36" height="36">Jordi Sarrió</a>
+        <p class="mute" style="margin-top:18px;max-width:30ch">${L.foot}</p></div>
+      <div><h4>${L.web}</h4><ul>${PAGES.map(([f, t]) => `<li><a href="${f}">${t}</a></li>`).join('')}</ul></div>
+      <div><h4>${L.follow}</h4><ul><li><a href="https://www.instagram.com/jordisarrio_coach/">Instagram</a></li><li><a href="https://www.youtube.com/watch?v=wG2Lw0tgRSM">YouTube</a></li></ul></div>
+      <div><h4>${L.legal}</h4><ul><li><a href="#legal">${L.l1}</a></li><li><a href="#legal">${L.l2}</a></li><li><a href="#legal">${L.l3}</a></li><li><a href="#legal">${L.l4}</a></li></ul></div>
     </div>
     <div class="big" aria-hidden="true">JORDI SARRIÓ</div>
-    <div class="legal" id="legal"><span>© 2026 Jordi Sarrió</span><span>Versión de prueba: los textos legales se publicarán revisados antes del lanzamiento.</span></div></div>`;
+    <div class="legal" id="legal"><span>© 2026 Jordi Sarrió</span><span>${L.test}</span></div></div>`;
   document.body.append(ft);
 
   /* cortina entre páginas */
@@ -58,13 +65,20 @@
     const a = e.target.closest('a[href]');
     if (!a || reduce || e.metaKey || e.ctrlKey || e.shiftKey || a.target) return;
     const href = a.getAttribute('href');
-    if (!/^[\w-]+\.html$/.test(href)) return;
+    if (!/^(\.\.\/)?([a-z]{2}\/)?[\w-]+\.html$/.test(href)) return;
     e.preventDefault();
     setMenu(false);
     cu.className = 'curtain in';
     requestAnimationFrame(() => requestAnimationFrame(() => cu.classList.add('go')));
     setTimeout(() => { location.href = href; }, 1050);
   });
+
+  /* selector de idioma */
+  const lng = hd.querySelector('.lng'), lbtn = hd.querySelector('.lbtn');
+  const setL = o => { lng.classList.toggle('open', o); lbtn.setAttribute('aria-expanded', o); };
+  lbtn.addEventListener('click', e => { e.stopPropagation(); setL(!lng.classList.contains('open')); });
+  document.addEventListener('click', e => { if (!lng.contains(e.target)) setL(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setL(false); });
 
   /* desplazamiento suave + GSAP */
   let lenis = null;
