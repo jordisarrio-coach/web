@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Programa 1:1 · Jordi Sarrió</title>
+<meta name="claude:search" content="Página del programa 1:1 de pérdida de grasa de 6 meses. Recorrido con una línea amarilla que se dibuja al hacer scroll, lista de lo que incluye, bloque amarillo de garantía y para quién es. Estilo oscuro premium.">
+<meta name="description" content="Cómo funciona el programa 1:1 de 6 meses: revisión semanal, fotos y medidas cada mes, videollamada cada 12 semanas, Excel tipo app y garantía.">
+<link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ph .w{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end}
+.ph .side{display:grid;gap:26px;justify-items:start}
+@media(max-width:900px){.ph .w{grid-template-columns:1fr}}
+.road{padding:clamp(80px,10vw,140px) 0}
+.road .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(40px,7vw,120px)}
+.road .stick{position:sticky;top:120px;align-self:start}
+.road .stick p{color:var(--t2);margin-top:24px;max-width:32ch}
+.tl{position:relative;list-style:none;margin:0;padding:0 0 0 54px}
+.tl::before,.tl .fill{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:var(--k3)}
+.tl .fill{background:var(--y);transform-origin:top;transform:scaleY(0)}
+.tl li{position:relative;padding:0 0 clamp(56px,7vw,90px)}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-54px;top:4px;width:24px;height:24px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 2px var(--k3);transition:box-shadow .5s var(--ease),background .5s}
+.tl li.on::before{background:var(--t1);box-shadow:inset 0 0 0 2px var(--t1),0 0 0 6px var(--k),0 0 0 7px var(--y)}
+.tl .when{font-size:clamp(30px,3vw,44px);line-height:1;color:var(--t1)}
+.tl h3{font-size:clamp(24px,2.4vw,34px);margin:10px 0 12px}
+.tl p{color:var(--t2);max-width:44ch}
+@media(max-width:900px){.road .w{grid-template-columns:1fr}.road .stick{position:static}}
+.inc{padding:0 0 clamp(90px,12vw,160px)}
+.inc .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(30px,5vw,80px);margin-top:clamp(40px,6vw,70px);border-top:1px solid var(--line)}
+.inc .it{display:grid;grid-template-columns:28px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.inc .it svg{width:22px;height:22px;margin-top:3px}
+.inc .it b{display:block;font-size:19px;margin-bottom:4px}
+.inc .it span{color:var(--t2)}
+@media(max-width:760px){.inc .grid{grid-template-columns:1fr}}
+.guar{background:var(--lt);color:var(--k);padding:clamp(90px,12vw,170px) 0;overflow:hidden}
+.guar .w{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:end}
+.guar p{font-size:clamp(18px,1.6vw,22px);color:#333;max-width:34ch}
+.guar small{display:block;margin-top:18px;font-size:14px;color:#666}
+@media(max-width:900px){.guar .w{grid-template-columns:1fr}}
+.fit{padding:clamp(90px,12vw,160px) 0}
+.fit .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);margin-top:clamp(40px,6vw,70px)}
+.fit h3{font-size:24px;margin-bottom:18px}
+.fit ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.fit li{display:grid;grid-template-columns:22px 1fr;gap:14px;color:var(--t2)}
+.fit li svg{width:18px;height:18px;margin-top:4px}
+.fit .no li{color:var(--t3)}
+@media(max-width:760px){.fit .cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<section class="phx" data-now>
+  <div class="w">
+    <div>
+      <h1 class="display lines"><span class="ln"><span>Seis meses.</span></span><span class="ln"><span><span class="y">Un objetivo.</span></span></span></h1>
+      <p class="lede fade">Programa 1:1 de pérdida de grasa: entrenamiento de fuerza, alimentación flexible, suplementación y hábitos. Con alguien revisando tu progreso cada semana.</p>
+      <a class="btn dark fade" data-d="1" href="aplicar.html">Quiero mi plaza<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+    </div>
+    <div class="vis lap fade" data-d="2" aria-hidden="true">
+      <svg viewBox="0 0 400 400"><circle class="trk" cx="200" cy="200" r="170"/><circle class="run" id="run" cx="200" cy="200" r="170"/></svg>
+      <div class="lapc"><span>Semana</span><b class="num" id="wk">01</b><small>de 24</small></div>
+      <i class="car" id="car"></i>
+    </div>
+  </div>
+</section>
+
+<section class="road">
+  <div class="w">
+    <div class="stick"><h2 class="h2 lines"><span class="ln"><span>Así son</span></span><span class="ln"><span>tus 6 meses.</span></span></h2><p class="fade">Desde el primer día sabes qué hacer, y cada semana lo ajustamos según cómo respondes.</p></div>
+    <ol class="tl" id="tl"><span class="fill" id="fill"></span>
+      <li><div class="when num">Día 1</div><h3>Empezamos</h3><p>Tu plan de entrenamiento y alimentación a medida, tu Excel tipo app con vídeos de técnica y tu grupo privado de Telegram conmigo.</p></li>
+      <li><div class="when num">Cada semana</div><h3>Revisión y ajustes</h3><p>Rellenas tu cuestionario semanal, lo reviso y te doy feedback por Telegram. Si hay que tocar algo del plan, se toca.</p></li>
+      <li><div class="when num">Cada mes</div><h3>Fotos y medidas</h3><p>Comparamos fotos y medidas corporales para ver el cambio real, no solo lo que dice la báscula.</p></li>
+      <li><div class="when num">Semana 12</div><h3>Videollamada 1:1</h3><p>Nos vemos las caras, repasamos el primer trimestre y planificamos la siguiente fase.</p></li>
+      <li><div class="when num">Semana 24</div><h3>Objetivo</h3><p>Cerramos los 6 meses con una videollamada. Y si no has llegado a lo que fijamos, entra la garantía.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="inc">
+  <div class="w">
+    <h2 class="h2 lines"><span class="ln"><span>Todo lo que</span></span><span class="ln"><span>incluye.</span></span></h2>
+    <div class="grid" id="incg"></div>
+  </div>
+</section>
+
+<section class="guar">
+  <div class="w">
+    <h2 class="h2 lines"><span class="ln"><span>Si no llegas,</span></span><span class="ln"><span>no te dejo solo.</span></span></h2>
+    <div><p class="fade">Si al acabar los 6 meses no has llegado al objetivo que fijamos juntos al empezar, sigo acompañándote hasta que lo consigas.</p><small class="fade" data-d="1">Siempre que hayas seguido el plan y enviado tus revisiones. Las condiciones exactas te las explico en la llamada y van por escrito.</small></div>
+  </div>
+</section>
+
+<section class="fit">
+  <div class="w">
+    <h2 class="h2 lines"><span class="ln"><span>¿Es para ti?</span></span></h2>
+    <div class="cols">
+      <div class="yes"><h3>Sí, si…</h3><ul id="yes"></ul></div>
+      <div class="no"><h3>No, si…</h3><ul id="no"></ul></div>
+    </div>
+  </div>
+</section>
+<section class="close">
+  <img class="mark" src="assets/logo-blanco.png" alt="" style="filter:invert(1)">
+  <div class="w">
+    <h2 class="display lines"><span class="ln"><span>Tu turno.</span></span></h2>
+    <p class="fade">Trabajo con pocas personas a la vez para revisar a cada una de verdad. Cuéntame de dónde partes y te escribo yo.</p>
+    <a class="btn dark fade" data-d="1" href="aplicar.html">Pedir mi plaza<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+  </div>
+</section>
+</main>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {reduce}=window.SITE;const g=window.gsap;
+const ok='<svg viewBox="0 0 24 24" fill="none" stroke="#f4f4f2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>';
+const ko='<svg viewBox="0 0 24 24" fill="none" stroke="#6b6b66" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const inc=[['Plan de entrenamiento de fuerza','Adaptado a tu nivel, tu material y los días que tienes.'],['Alimentación flexible','5 comidas con varias opciones equivalentes cada una, para que no te aburras.'],['Excel tipo app','Tu entreno, tu registro de progresos, vídeos de técnica y calculadora de equivalencias.'],['Revisión semanal','Cuestionario cada semana y feedback personal por Telegram.'],['Dudas por chat privado','Tu grupo de Telegram conmigo para preguntar lo que necesites.'],['Revisión mensual del físico','Fotos y medidas corporales para medir el cambio real.'],['Videollamada cada 12 semanas','Para repasar y planificar la siguiente fase.'],['Suplementación con criterio','Solo lo que tiene evidencia y te sirve.']];
+document.getElementById('incg').innerHTML=inc.map((x,i)=>`<div class="it fade" data-d="${i%2}">${ok}<div><b>${x[0]}</b><span>${x[1]}</span></div></div>`).join('');
+const yes=['Quieres perder grasa y quitarte la barriga de una vez','Te has cansado de empezar y dejarlo cada lunes','Quieres comer cosas que te gustan sin pasarte el día pesando','Puedes entrenar 3–4 días a la semana','Quieres a alguien que te revise y te ajuste el plan'];
+const no=['Buscas resultados en 2 semanas o una dieta milagro','No estás dispuesto a registrar tu progreso','Quieres un PDF genérico y nada más','Tienes una patología que necesita seguimiento sanitario (primero, tu médico)'];
+document.getElementById('yes').innerHTML=yes.map(t=>`<li class="fade">${ok}<span>${t}</span></li>`).join('');
+document.getElementById('no').innerHTML=no.map(t=>`<li class="fade">${ko}<span>${t}</span></li>`).join('');
+/* contador de semanas */
+addEventListener('site:ready',()=>{const wk=document.getElementById('wk'),run=document.getElementById('run'),car=document.getElementById('car');const L=2*Math.PI*170;run.style.strokeDasharray=L;
+  const set=p=>{wk.textContent=String(Math.max(1,Math.round(p*24))).padStart(2,'0');run.style.strokeDashoffset=L*(1-p);const a=-Math.PI/2+p*2*Math.PI;car.style.left=(50+42.5*Math.cos(a))+'%';car.style.top=(50+42.5*Math.sin(a))+'%'};
+  if(!g||reduce){set(1);return}const o={p:0};g.to(o,{p:1,duration:2.6,ease:'power2.inOut',delay:.5,onUpdate:()=>set(o.p)});});
+const lis=[...document.querySelectorAll('#tl li')];
+addEventListener('site:ready',()=>{
+  if(!g||reduce){lis.forEach(l=>l.classList.add('on'));document.getElementById('fill').style.transform='none';return}
+  g.to('#fill',{scaleY:1,ease:'none',scrollTrigger:{trigger:'#tl',start:'top 60%',end:'bottom 60%',scrub:.5}});
+  lis.forEach(l=>window.ScrollTrigger.create({trigger:l,start:'top 60%',onEnter:()=>l.classList.add('on'),onLeaveBack:()=>l.classList.remove('on')}));
+  lis.forEach(l=>g.from(l.children,{y:30,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:l,start:'top 80%'}}));
+});
+}
+</script>
+</body>
+</html>

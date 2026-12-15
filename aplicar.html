@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aplicar · Jordi Sarrió</title>
+<meta name="claude:search" content="Formulario para pedir plaza en un programa de pérdida de grasa: tres pasos con barra de progreso, opciones grandes para elegir objetivo, datos de contacto y casilla de privacidad. Fondo negro con amarillo.">
+<meta name="description" content="Pide tu plaza en el programa 1:1 de pérdida de grasa. Formulario corto en 3 pasos y respuesta en menos de 48 horas.">
+<link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ap{padding:clamp(140px,17vw,200px) 0 clamp(100px,12vw,160px)}
+.ap .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,110px);align-items:start}
+.ap .left{position:sticky;top:120px}
+.ap ol{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:0}
+.ap ol li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.ap ol .num{font-size:30px;color:var(--t3);line-height:1}
+.ap ol b{display:block}.ap ol span{color:var(--t2)}
+@media(max-width:940px){.ap .w{grid-template-columns:1fr}.ap .left{position:static}}
+form{background:var(--k1);border:1px solid var(--line);border-radius:30px;padding:clamp(22px,3.5vw,44px)}
+.prog{display:flex;gap:6px;margin-bottom:30px}.prog i{flex:1;height:4px;border-radius:4px;background:var(--k3);overflow:hidden}.prog i::after{content:"";display:block;height:100%;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}.prog i.on::after{transform:none}
+.stepn{font-size:14px;color:var(--t3);margin-bottom:8px}
+.step{display:none}.step.on{display:grid;gap:18px;animation:in .6s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateX(24px)}}
+.step h2{font-size:clamp(26px,2.6vw,36px);margin-bottom:6px}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;background:var(--k2);border:1px solid var(--line);cursor:pointer;font-weight:500;transition:border-color .2s,background .2s}
+.opt input{position:absolute;opacity:0}
+.opt::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px #444;transition:box-shadow .25s var(--ease)}
+.opt:has(input:checked){border-color:var(--t1);background:#1c1c1c}.opt:has(input:checked)::before{box-shadow:inset 0 0 0 6px var(--y)}
+.opt:has(input:focus-visible){outline:2px solid var(--y);outline-offset:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.back{all:unset;cursor:pointer;color:var(--t2);font-weight:600;padding:12px 4px}.back:focus-visible{outline:2px solid var(--y)}
+.chk{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--t2);line-height:1.5;cursor:pointer}
+.chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--y)}
+.err{color:#ff8a7d;font-size:14px;min-height:1.2em}
+.info{font-size:12.5px;color:var(--t3);line-height:1.55;border-top:1px solid var(--line);padding-top:16px}
+.info b{color:var(--t2);font-weight:600}
+.done{display:none;text-align:center;padding:40px 10px}
+.done .tick{width:76px;height:76px;margin:0 auto 26px;border-radius:50%;background:var(--t1);display:grid;place-items:center}
+.done .tick svg{width:34px;height:34px;stroke-dasharray:30;stroke-dashoffset:30;animation:tick .7s .2s var(--ease) forwards}
+@keyframes tick{to{stroke-dashoffset:0}}
+form.sent>*:not(.done){display:none}form.sent .done{display:block;animation:in .6s var(--ease)}
+</style>
+</head>
+<body>
+<main>
+<section class="ap" data-now>
+  <div class="w">
+    <div class="left">
+      <h1 class="display lines"><span class="ln"><span>Pide tu</span></span><span class="ln"><span><span class="y">plaza.</span></span></span></h1>
+      <p class="lede fade" style="margin-top:28px">Tres pasos, menos de dos minutos. Te escribo en menos de 48 horas.</p>
+      <ol>
+        <li class="fade"><span class="num">1</span><div><b>Rellenas esto</b><span>Así sé de dónde partes y qué buscas.</span></div></li>
+        <li class="fade" data-d="1"><span class="num">2</span><div><b>Hablamos</b><span>Una llamada sin compromiso para ver si encajamos.</span></div></li>
+        <li class="fade" data-d="2"><span class="num">3</span><div><b>Empiezas</b><span>Tu plan, tu Excel y tu grupo privado, listos.</span></div></li>
+      </ol>
+    </div>
+    <form id="f" novalidate class="fade" data-d="2">
+      <div class="prog" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <div class="step on" data-s="1">
+        <p class="stepn">Paso 1 de 3</p><h2>¿Qué quieres conseguir?</h2>
+        <div class="opts" role="radiogroup" aria-label="Objetivo">
+          <label class="opt"><input type="radio" name="obj" value="Perder grasa y quitarme la barriga" required>Perder grasa y quitarme la barriga</label>
+          <label class="opt"><input type="radio" name="obj" value="Perder grasa y ganar músculo">Perder grasa y ganar músculo</label>
+          <label class="opt"><input type="radio" name="obj" value="Ponerme en forma y crear hábitos">Ponerme en forma y crear hábitos</label>
+        </div>
+        <p class="err" role="alert"></p>
+        <div class="nav2"><span></span><button class="btn" type="button" data-next>Siguiente<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></button></div>
+      </div>
+      <div class="step" data-s="2">
+        <p class="stepn">Paso 2 de 3</p><h2>Cuéntame de ti</h2>
+        <div class="two">
+          <div class="field"><label for="edad">Edad</label><input id="edad" name="edad" type="number" inputmode="numeric" min="18" max="99" required></div>
+          <div class="field"><label for="dias">Días para entrenar</label><select id="dias" name="dias" required><option value="">Elige</option><option>2 días</option><option>3 días</option><option>4 días</option><option>5 o más</option></select></div>
+        </div>
+        <div class="field"><label for="exp">Experiencia en el gimnasio</label><select id="exp" name="exp" required><option value="">Elige</option><option>Nunca he entrenado</option><option>He ido, pero sin constancia</option><option>Entreno habitualmente</option></select></div>
+        <div class="field"><label for="msg">¿Por qué ahora? (opcional)</label><textarea id="msg" name="msg" placeholder="Dos líneas sobre qué te ha hecho dar el paso. No hace falta que me cuentes temas de salud aquí."></textarea></div>
+        <p class="err" role="alert"></p>
+        <div class="nav2"><button class="back" type="button" data-back>← Atrás</button><button class="btn" type="button" data-next>Siguiente<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></button></div>
+      </div>
+      <div class="step" data-s="3">
+        <p class="stepn">Paso 3 de 3</p><h2>¿Cómo te contacto?</h2>
+        <div class="two">
+          <div class="field"><label for="nom">Nombre</label><input id="nom" name="nombre" autocomplete="given-name" required></div>
+          <div class="field"><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="mail">Email</label><input id="mail" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="ig">Instagram (opcional)</label><input id="ig" name="ig" placeholder="@tuusuario"></div>
+        </div>
+        <label class="chk"><input type="checkbox" name="rgpd" required><span>He leído la <a href="#legal">política de privacidad</a> y acepto que use estos datos para contactarme sobre el programa.</span></label>
+        <p class="info"><b>Información básica sobre protección de datos.</b> Responsable: Jordi Sarrió. Finalidad: responder a tu solicitud y contactarte sobre el programa. Legitimación: tu consentimiento. Destinatarios: no se ceden a terceros salvo obligación legal. Derechos: acceso, rectificación, supresión y otros, escribiendo a info.jordisarrio@gmail.com. Más información en la política de privacidad.</p>
+        <p class="err" role="alert"></p>
+        <div class="nav2"><button class="back" type="button" data-back>← Atrás</button><button class="btn" type="submit">Enviar<i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></button></div>
+      </div>
+      <div class="done" role="status"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#070707" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></div><h2 class="h3">¡Recibido!</h2><p class="mute" style="margin-top:12px">Te escribo por WhatsApp en menos de 48 horas para hablar de tu caso.</p></div>
+    </form>
+  </div>
+</section>
+</main>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const {reduce}=window.SITE;const g=window.gsap;
+const f=document.getElementById('f'),steps=[...f.querySelectorAll('.step')],bars=[...f.querySelectorAll('.prog i')];
+let s=0;
+const show=i=>{s=i;steps.forEach((x,j)=>x.classList.toggle('on',j===i));bars.forEach((b,j)=>b.classList.toggle('on',j<=i));const first=steps[i].querySelector('input,select');first&&first.focus({preventScroll:true});};
+const check=i=>{const st=steps[i],err=st.querySelector('.err');err.textContent='';st.querySelectorAll('.field').forEach(x=>x.classList.remove('bad'));
+  for(const el of st.querySelectorAll('[required]')){
+    let bad=el.type==='radio'?!st.querySelector(`[name="${el.name}"]:checked`):el.type==='checkbox'?!el.checked:!el.value.trim();
+    if(!bad&&el.name==='edad'&&+el.value<18){err.textContent='El programa es para mayores de 18 años.';el.closest('.field').classList.add('bad');el.focus();return false}
+    if(!bad&&el.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)){err.textContent='Revisa el email: parece que falta algo.';el.closest('.field').classList.add('bad');el.focus();return false}
+    if(bad){err.textContent=el.type==='radio'?'Elige una opción para seguir.':el.type==='checkbox'?'Necesito que aceptes la política de privacidad.':'Te falta rellenar este campo.';el.closest('.field')?.classList.add('bad');el.focus();return false}
+  }return true};
+f.addEventListener('click',e=>{if(e.target.closest('[data-next]')&&check(s))show(s+1);if(e.target.closest('[data-back]'))show(s-1)});
+f.addEventListener('submit',e=>{e.preventDefault();if(!check(2))return;f.classList.add('sent');f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
+}
+</script>
+</body>
+</html>
