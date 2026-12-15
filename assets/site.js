@@ -22,7 +22,13 @@
   const LANGS = [['es', 'Español'], ['en', 'English'], ['it', 'Italiano'], ['fr', 'Français']];
   const hrefFor = code => (code === 'es' ? B : B + code + '/') + here;
   const globe = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3Z"/></svg>';
-  const langBox = `<div class="lng"><button class="lbtn" aria-expanded="false" aria-label="${L.lang}">${globe}<span>${LANG.toUpperCase()}</span></button><div class="lmenu" role="menu">${LANGS.map(([c, n]) => `<a role="menuitem" hreflang="${c}" lang="${c}" href="${hrefFor(c)}"${c === LANG ? ' aria-current="true"' : ''}><b>${c.toUpperCase()}</b>${n}</a>`).join('')}</div></div>`;
+  const FLAG = {
+    es: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg>',
+    en: '<svg class="flag" viewBox="0 0 60 40" aria-hidden="true"><clipPath id="uk"><rect width="60" height="40"/></clipPath><g clip-path="url(#uk)"><rect width="60" height="40" fill="#012169"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#C8102E" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="12"/><path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="7"/></g></svg>',
+    it: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg>',
+    fr: '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg>',
+  };
+  const langBox = `<div class="lng"><button class="lbtn" aria-expanded="false" aria-label="${L.lang}">${FLAG[LANG]}<span>${LANG.toUpperCase()}</span><svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="lmenu" role="menu">${LANGS.map(([c, n]) => `<a role="menuitem" hreflang="${c}" lang="${c}" href="${hrefFor(c)}"${c === LANG ? ' aria-current="true"' : ''}>${FLAG[c]}<span>${n}</span><b>${c.toUpperCase()}</b></a>`).join('')}</div></div>`;
   hd.innerHTML = `<div class="w"><a class="logo" href="index.html"><img src="${B}assets/logo-blanco.png" alt="" width="36" height="36">Jordi Sarrió</a>
     <nav class="nav" aria-label="Principal">${PAGES.map(([f, t]) => `<a href="${f}"${cur(f)}>${t}</a>`).join('')}</nav>
     ${langBox}
