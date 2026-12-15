@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Web premium de un programa online 1:1 de pérdida de grasa, estilo web de piloto de Fórmula 1 y de póster de cine. Portada gris claro con el nombre enorme y la persona recortada que, al bajar, se vuelve negra con un efecto de máscara que se revela con el cursor; línea de cambio de peso que se dibuja sola; collage de antes y después que se ordena con el scroll.">
 <meta name="description" content="Programa 1:1 de 6 meses para perder grasa y quitarte la barriga sin vivir en el gimnasio ni comer aburrido. Fuerza, alimentación flexible y revisión cada semana.">
 <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1797345749">
+<link rel="stylesheet" href="assets/site.css?v=1797345854">
 <style>
 /* ===== portada: piloto → detrás del cambio ===== */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--lt);color:var(--k)}
@@ -128,9 +128,9 @@
 .pv .chip{position:absolute;left:12px;bottom:12px;z-index:2;padding:8px 12px;border-radius:99px;background:rgba(10,10,10,.82);border:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:600;color:var(--t1)}
 .pv .chip b{color:var(--y);font-weight:600}
 .pv.food{background:#161616}
-.pv.food img{position:absolute;width:62%;height:auto;aspect-ratio:auto;border-radius:10px;box-shadow:0 24px 40px -12px rgba(0,0,0,.8);top:12%}
-.pv.food img:nth-of-type(1){left:6%;transform:rotate(-8deg)}
-.pv.food img:nth-of-type(2){right:6%;transform:rotate(6deg);top:18%}
+.pv.food img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.pv.food img.on{opacity:1}
+.pv .cnt{position:absolute;right:12px;top:12px;z-index:2;font:12px/1 Anton,sans-serif;letter-spacing:.06em;padding:7px 10px;border-radius:99px;background:rgba(10,10,10,.7);color:var(--t1)}
 .pv figcaption{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:16px}
 .pv.sup,.pv.inv{padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 80% at 80% 0%,#1d1d1d,#0e0e0e)}
 .pv.sup ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -242,7 +242,7 @@
       <li><span class="n">01</span><h3>Entrenamiento de fuerza</h3><p>3–4 entrenos a la semana con progresión de verdad. Cada serie tiene un porqué.</p>
         <figure class="pv"><video src="assets/fuerza.mp4" poster="assets/fuerza-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Jordi entrenando espalda en el gimnasio"></video><span class="chip">Semana 6 · jalón <b>+5 kg</b></span></figure></li>
       <li><span class="n">02</span><h3>Alimentación flexible</h3><p>Comes lo que te gusta, cuadrado a tu objetivo, con opciones equivalentes para no aburrirte.</p>
-        <figure class="pv food" aria-hidden="true"><img src="assets/receta-70.webp" alt=""><img src="assets/receta-31.webp" alt=""><span class="chip">+100 recetas</span></figure></li>
+        <figure class="pv food" aria-label="Fotos reales de mis comidas, cheat meals incluidos"><img src="assets/food/f07.webp" alt="" loading="lazy"><img src="assets/food/f02.webp" alt="" loading="lazy"><img src="assets/food/f11.webp" alt="" loading="lazy"><img src="assets/food/f09.webp" alt="" loading="lazy"><img src="assets/food/f14.webp" alt="" loading="lazy"><img src="assets/food/f01.webp" alt="" loading="lazy"><img src="assets/food/f04.webp" alt="" loading="lazy"><img src="assets/food/f16.webp" alt="" loading="lazy"><img src="assets/food/f12.webp" alt="" loading="lazy"><img src="assets/food/f08.webp" alt="" loading="lazy"><img src="assets/food/f05.webp" alt="" loading="lazy"><img src="assets/food/f10.webp" alt="" loading="lazy"><img src="assets/food/f13.webp" alt="" loading="lazy"><img src="assets/food/f03.webp" alt="" loading="lazy"><img src="assets/food/f06.webp" alt="" loading="lazy"><img src="assets/food/f15.webp" alt="" loading="lazy"><span class="chip">Comida real · <b>cheat meals</b> incluidos</span><span class="cnt">01/16</span></figure></li>
       <li><span class="n">03</span><h3>Suplementación</h3><p>Solo lo que tiene evidencia y te sirve. Ni un euro en humo.</p>
         <figure class="pv sup"><figcaption>¿Merece la pena?</figcaption><ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#fff353"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" fill="none" stroke="#070707" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Creatina</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#fff353"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" fill="none" stroke="#070707" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Proteína en polvo</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#fff353"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" fill="none" stroke="#070707" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Cafeína</li><li class="no"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#555" stroke-width="1.2"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="#777" stroke-width="1.5" stroke-linecap="round"/></svg>Quemagrasas</li><li class="no"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#555" stroke-width="1.2"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="#777" stroke-width="1.5" stroke-linecap="round"/></svg>Tés detox</li></ul></figure></li>
       <li><span class="n">04</span><h3>Entreno invisible</h3><p>Descanso, estrés y pasos diarios: lo que pasa fuera del gimnasio también te hace bajar.</p>
@@ -302,7 +302,7 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/site.js?v=1797345749"></script>
+<script src="assets/site.js?v=1797345854"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
@@ -389,6 +389,15 @@ addEventListener('site:ready',()=>{
   window.ScrollTrigger.addEventListener('refreshInit',layout);
 
   g.utils.toArray('.pil h3').forEach(h=>g.to(h,{color:'#f4f4f2',ease:'none',scrollTrigger:{trigger:h,start:'top 80%',end:'top 50%',scrub:true}}));
+  /* carrusel de comidas reales: cambia cada 1,2 s */
+  {const fd=document.querySelector('.pv.food'),ims=[...fd.querySelectorAll('img')],cnt=fd.querySelector('.cnt');let k=0,tm=null;
+   ims[0].classList.add('on');
+   const step=()=>{const a=ims[k];k=(k+1)%ims.length;const b=ims[k];
+     g.set(b,{opacity:1,zIndex:1,clipPath:'inset(0% 0% 0% 100%)',scale:1.12});a.style.zIndex=0;
+     g.to(b,{clipPath:'inset(0% 0% 0% 0%)',scale:1,duration:.55,ease:'expo.out',onComplete:()=>{a.classList.remove('on');g.set(a,{opacity:0});b.classList.add('on')}});
+     cnt.textContent=String(k+1).padStart(2,'0')+'/'+ims.length};
+   new IntersectionObserver(([e])=>{if(e.isIntersecting&&!tm)tm=setInterval(step,1200);else if(!e.isIntersecting&&tm){clearInterval(tm);tm=null}}).observe(fd);
+   ims.slice(1).forEach(im=>im.loading='eager');}
   /* pilares: cada fila entra con su elemento gráfico */
   g.utils.toArray('.pil>li').forEach(li=>{
     const pv=li.querySelector('.pv'),tl2=g.timeline({scrollTrigger:{trigger:li,start:'top 82%',toggleActions:'play none none reverse'}});
@@ -397,7 +406,7 @@ addEventListener('site:ready',()=>{
        .from(li.querySelector('p'),{opacity:0,y:20,duration:.8,ease:'expo.out'},.1);
     const im=pv.querySelector(':scope>img,:scope>video');
     if(im&&!pv.classList.contains('food'))g.fromTo(im,{scale:1.25,yPercent:-6},{scale:1.05,yPercent:6,ease:'none',scrollTrigger:{trigger:li,start:'top bottom',end:'bottom top',scrub:true}});
-    if(pv.classList.contains('food'))tl2.from(pv.querySelectorAll('img'),{y:120,rotate:0,opacity:0,stagger:.12,duration:1,ease:'expo.out'},.15);
+
     if(pv.classList.contains('sup'))tl2.from(pv.querySelectorAll('li'),{x:30,opacity:0,stagger:.08,duration:.6,ease:'expo.out'},.25);
     if(pv.classList.contains('inv'))pv.querySelectorAll('.bar i').forEach((b,k)=>{tl2.fromTo(b,{'--p':0},{'--p':()=>getComputedStyle(b).getPropertyValue('--v'),duration:1.2,ease:'expo.out'},.3+k*.12)});
     const ch=pv.querySelector('.chip');if(ch)tl2.from(ch,{y:16,opacity:0,duration:.6,ease:'back.out(2)'},.55);
