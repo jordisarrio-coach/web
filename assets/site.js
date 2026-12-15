@@ -50,7 +50,7 @@
   /* cortina entre páginas */
   const cu = document.createElement('div');
   cu.className = 'curtain'; cu.setAttribute('aria-hidden', 'true');
-  cu.innerHTML = '<img src="assets/logo-blanco.png" alt="">';
+  cu.innerHTML = '<div class="lg"><i class="b"></i><i class="f"></i><i class="y"></i></div><div class="bar"><b></b></div>';
   document.body.append(cu);
   const reveal = () => requestAnimationFrame(() => cu.classList.add('out'));
   addEventListener('pageshow', e => { if (e.persisted) { cu.className = 'curtain out'; } });
@@ -63,7 +63,7 @@
     setMenu(false);
     cu.className = 'curtain in';
     requestAnimationFrame(() => requestAnimationFrame(() => cu.classList.add('go')));
-    setTimeout(() => { location.href = href; }, 620);
+    setTimeout(() => { location.href = href; }, 1050);
   });
 
   /* desplazamiento suave + GSAP */

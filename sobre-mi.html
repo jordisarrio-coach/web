@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Página sobre mí de un coach de pérdida de grasa: retrato con fondo amarillo, historia en capítulos con fotos que cambian al hacer scroll (flaco, 91 kg, 75 kg) y formación. Fondo negro premium.">
 <meta name="description" content="Quién es Jordi Sarrió: de chico flaco a 91 kg, a 75 kg definido y hoy 91 kg con mucho más músculo. Por qué ayuda a otros a perder grasa.">
 <link rel="preload" href="assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1797359555">
+<link rel="stylesheet" href="assets/site.css?v=1797361054">
 <style>
 .ph .w{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,5vw,80px);align-items:center}
 .ph .por{justify-self:center;width:min(440px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 50px 120px -40px rgba(255,243,83,.4)}
@@ -37,6 +37,10 @@
 @media(max-width:900px){.chap .w{grid-template-columns:1fr}.pics{display:none}.txt .mimg{display:block;width:min(320px,80vw);aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;border-radius:24px;margin-bottom:26px}.txt section{min-height:auto;padding:40px 0}}
 .why{padding:clamp(90px,12vw,160px) 0;background:var(--k1)}
 .why .q{font:clamp(30px,4vw,60px)/1.08 "Archivo Black",sans-serif;letter-spacing:-.03em;max-width:20ch}
+.wtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,6vw,100px);align-items:center}
+.hg{margin:0;width:clamp(150px,17vw,250px)}
+.hg svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+@media(max-width:800px){.wtop{grid-template-columns:1fr}.hg{justify-self:center;width:150px}}
 .why .q .w2{color:#333}
 .why .meta{margin-top:50px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;max-width:900px}
 .why .meta b{display:block;margin-bottom:6px}
@@ -65,7 +69,12 @@
 </section>
 <section class="why">
   <div class="w">
-    <p class="q" id="q">Quiero ahorrarte el tiempo que yo perdí, que no pases por lo que pasé y que vuelvas a gustarte cuando te miras al espejo.</p>
+    <div class="wtop"><p class="q" id="q">Quiero ahorrarte el tiempo que yo perdí, que no pases por lo que pasé y que vuelvas a gustarte cuando te miras al espejo.</p>
+    <figure class="hg" aria-hidden="true"><svg viewBox="0 0 200 320"><defs><clipPath id="hgc"><path d="M44 30 C44 112 94 138 97 160 C94 182 44 208 44 290 L156 290 C156 208 106 182 103 160 C106 138 156 112 156 30 Z"/></clipPath><linearGradient id="hgg" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".35" stop-color="#fff" stop-opacity=".02"/><stop offset=".8" stop-color="#fff" stop-opacity=".08"/></linearGradient></defs>
+      <g clip-path="url(#hgc)"><rect id="hgt" x="0" y="40" width="200" height="120" fill="#fff353"/><rect id="hgs" x="98.6" y="160" width="2.8" height="130" fill="#fff353"/><path id="hgb" d="M0 290 L200 290 L200 290 L0 290Z" fill="#fff353"/></g>
+      <path d="M44 30 C44 112 94 138 97 160 C94 182 44 208 44 290 L156 290 C156 208 106 182 103 160 C106 138 156 112 156 30 Z" fill="url(#hgg)" stroke="#f4f4f2" stroke-opacity=".55" stroke-width="2.5"/>
+      <rect x="30" y="32" width="4" height="256" rx="2" fill="#3a3a3a"/><rect x="166" y="32" width="4" height="256" rx="2" fill="#3a3a3a"/>
+      <rect x="22" y="12" width="156" height="20" rx="8" fill="#1d1d1d" stroke="#3a3a3a"/><rect x="22" y="288" width="156" height="20" rx="8" fill="#1d1d1d" stroke="#3a3a3a"/></svg></figure></div>
     <div class="meta">
       <div class="fade"><b>Formación</b><p>He estudiado Ciencias de la Actividad Física y del Deporte en la Universitat de València.</p></div>
       <div class="fade" data-d="1"><b>Cómo trabajo</b><p>Ofrezco plazas limitadas para darte el mejor servicio posible y la máxima atención 1:1 hasta que llegues a tu objetivo. Revisión cada semana y un plan que se adapta a tu vida, no al revés.</p></div>
@@ -84,7 +93,7 @@
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
-<script src="assets/site.js?v=1797359555"></script>
+<script src="assets/site.js?v=1797361054"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
@@ -111,6 +120,14 @@ q.innerHTML=q.textContent.split(' ').map(w=>`<span class="w2">${w}</span>`).join
 addEventListener('site:ready',()=>{
   if(!g||reduce){q.querySelectorAll('.w2').forEach(s=>s.style.color='#f4f4f2');return}
   g.to(q.querySelectorAll('.w2'),{color:'#f4f4f2',stagger:.1,ease:'none',scrollTrigger:{trigger:q,start:'top 75%',end:'bottom 45%',scrub:true}});
+  /* reloj de arena: la arena cae con el scroll */
+  {const t=document.getElementById('hgt'),st=document.getElementById('hgs'),b=document.getElementById('hgb'),hg=document.querySelector('.hg');
+   const set=p=>{const top=40+118*p;t.setAttribute('y',top);t.setAttribute('height',Math.max(0,160-top));
+     const lvl=290-86*p,peak=lvl-26*Math.min(1,p*3);b.setAttribute('d',`M0 290 L0 ${lvl} Q60 ${lvl} 100 ${peak} Q140 ${lvl} 200 ${lvl} L200 290 Z`);
+     st.setAttribute('y',160);st.setAttribute('height',Math.max(0,peak-160));st.style.opacity=(p>0.01&&p<.99)?1:0};
+   set(0);
+   window.ScrollTrigger.create({trigger:'.why',start:'top 85%',end:'bottom 30%',scrub:.5,onUpdate:x=>set(x.progress)});
+   g.fromTo(hg,{rotate:-180,opacity:0},{rotate:0,opacity:1,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.why',start:'top 80%'}});}
   secs.forEach(s=>g.from(s.querySelectorAll(':scope>:not(.mimg)'),{y:40,opacity:0,stagger:.08,duration:1,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 75%'}}));
   g.utils.toArray('.txt .mimg').forEach(m=>g.fromTo(m,{clipPath:'inset(30% 10% 30% 10% round 24px)',scale:1.1},{clipPath:'inset(0% 0% 0% 0% round 24px)',scale:1,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:m,start:'top 85%'}}));
   g.utils.toArray('.txt .num').forEach(n=>{const v=+n.textContent,o={v:0};g.to(o,{v,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:n,start:'top 80%'},onUpdate:()=>n.textContent=Math.round(o.v)})});
