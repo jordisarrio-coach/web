@@ -11,7 +11,7 @@
   const cur = f => (f === here || (here === '' && f === 'index.html')) ? ' aria-current="page"' : '';
   const arrow = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
   window.ARROW = arrow;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false; // animaciones siempre activas (el Mac de Jordi tiene 'Reducir movimiento')
   document.documentElement.classList.add('js');
 
   /* cabecera, menú y pie compartidos */

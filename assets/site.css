@@ -122,7 +122,7 @@ body.menu{overflow:hidden}
 .field input::placeholder,.field textarea::placeholder{color:#6b6b66}
 .field.bad input,.field.bad select{border-color:#ff6b5b}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .lines .ln>span,.js .fade{transform:none!important;opacity:1!important}.curtain{display:none}}
+
 /* cabecera sobre fondo claro */
 .hd.onlight .logo,.hd.onlight .mbtn{color:#111}
 .hd.onlight .nav a{color:#555}.hd.onlight .nav a:hover,.hd.onlight .nav a[aria-current]{color:#111}
