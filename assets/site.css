@@ -246,7 +246,7 @@ body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
 .tcard::before{content:"“";position:absolute;right:22px;top:46px;font:120px/1 Anton,sans-serif;color:rgba(255,243,83,.07);pointer-events:none}
 .tcard:hover{box-shadow:0 0 0 1px rgba(255,243,83,.35),0 30px 60px -40px rgba(0,0,0,.9);transform:translateY(-4px)}
 .tc-top{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:8px;align-items:center}
-.tav{grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--y);color:var(--k);font:22px/1 Anton,sans-serif}
+.tav{grid-row:1/3;width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--y),0 0 0 4px #121212}
 .tc-top figcaption{display:grid;gap:2px}.tc-top b{font-weight:700;font-size:16px;letter-spacing:.02em}
 .tc-top small{color:var(--t3);font-size:13px}
 .tc-top .tst{grid-column:2}
