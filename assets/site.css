@@ -226,3 +226,31 @@ body.menu .hd.onlight::before{opacity:0}
 .hd.onlight .lbtn .flag{box-shadow:0 0 0 1px rgba(0,0,0,.15)}
 body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
 @media(max-width:1020px){.lng{margin-left:auto}.lng+.btn+.mbtn,.lng~.mbtn{margin-left:8px}}
+
+/* ===== opiniones de asesorados ===== */
+.testi{padding:clamp(90px,11vw,160px) 0;background:var(--k);overflow:hidden}
+.t-head{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,60px)}
+.t-meta{display:grid;justify-items:end;gap:14px;text-align:right}
+.t-meta p{color:var(--t2);max-width:30ch;margin:0}.t-meta b{color:var(--t1)}
+.tst{display:inline-flex;gap:3px}.tst svg{width:16px;height:16px;fill:var(--y)}
+.tst.big svg{width:26px;height:26px}
+.t-nav{display:flex;gap:10px}
+.t-nav button{all:unset;cursor:pointer;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font-size:20px;color:var(--t1);transition:background .3s,color .3s,transform .2s var(--ease2)}
+.t-nav button:hover{background:var(--y);color:var(--k);box-shadow:none}.t-nav button:active{transform:scale(.94)}
+.t-nav button:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.t-track{display:flex;gap:clamp(14px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(20px,calc((100vw - 1320px)/2 + 40px)) 30px;cursor:grab;overscroll-behavior-x:contain}
+.t-track::-webkit-scrollbar{display:none}
+.t-track.drag{cursor:grabbing;scroll-snap-type:none}.t-track.drag *{user-select:none}
+.t-track:focus-visible{outline:2px solid var(--y);outline-offset:-2px}
+.tcard{flex:none;width:clamp(290px,30vw,400px);margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:20px;padding:clamp(22px,2.2vw,30px);border-radius:26px;background:linear-gradient(160deg,#161616,#0d0d0d);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -40px rgba(0,0,0,.9);position:relative;transition:box-shadow .4s,transform .5s var(--ease)}
+.tcard::before{content:"“";position:absolute;right:22px;top:46px;font:120px/1 Anton,sans-serif;color:rgba(255,243,83,.07);pointer-events:none}
+.tcard:hover{box-shadow:0 0 0 1px rgba(255,243,83,.35),0 30px 60px -40px rgba(0,0,0,.9);transform:translateY(-4px)}
+.tc-top{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:8px;align-items:center}
+.tav{grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--y);color:var(--k);font:22px/1 Anton,sans-serif}
+.tc-top figcaption{display:grid;gap:2px}.tc-top b{font-weight:700;font-size:16px;letter-spacing:.02em}
+.tc-top small{color:var(--t3);font-size:13px}
+.tc-top .tst{grid-column:2}
+.tcard blockquote{margin:0;color:var(--t2);font-size:clamp(15px,1.15vw,17px);line-height:1.6}
+.t-bar{height:2px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden;max-width:420px}
+.t-bar i{display:block;height:100%;width:100%;background:var(--y);transform-origin:left;transform:scaleX(.1)}
+@media(max-width:760px){.t-head{grid-template-columns:1fr}.t-meta{justify-items:start;text-align:left}}

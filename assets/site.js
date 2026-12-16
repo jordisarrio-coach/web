@@ -140,3 +140,24 @@
   window.SITE = { reduce, get lenis() { return lenis; }, arrow };
   Promise.race([ready, new Promise(r => setTimeout(r, 1200))]).then(boot);
 })();
+
+/* opiniones: carrusel con arrastre, flechas y barra de progreso */
+window.addEventListener('site:ready',()=>{
+  document.querySelectorAll('.testi').forEach(sec=>{
+    const tr=sec.querySelector('.t-track'),bar=sec.querySelector('.t-bar i'),cards=[...tr.children];
+    const step=()=>cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(tr).gap||0);
+    const al=()=>{const l=Math.max(20,sec.querySelector('.t-head').getBoundingClientRect().left);tr.style.paddingLeft=tr.style.paddingRight=l+'px';tr.style.scrollPaddingLeft=l+'px'};al();addEventListener('resize',al);
+    const upd=()=>{const m=tr.scrollWidth-tr.clientWidth;const p=m>0?tr.scrollLeft/m:1;bar.style.transform='scaleX('+(.1+.9*p)+')'};
+    tr.addEventListener('scroll',upd,{passive:true});upd();
+    sec.querySelector('.t-prev').onclick=()=>tr.scrollBy({left:-step(),behavior:'smooth'});
+    sec.querySelector('.t-next').onclick=()=>tr.scrollBy({left:step(),behavior:'smooth'});
+    tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();tr.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();tr.scrollBy({left:-step(),behavior:'smooth'})}});
+    let down=false,x0=0,s0=0,moved=0;
+    tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=0;x0=e.clientX;s0=tr.scrollLeft});
+    addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;moved=Math.abs(dx);if(moved>4)tr.classList.add('drag');tr.scrollLeft=s0-dx});
+    addEventListener('pointerup',()=>{if(!down)return;down=false;tr.classList.remove('drag');const st=step();tr.scrollTo({left:Math.round(tr.scrollLeft/st)*st,behavior:'smooth'})});
+    tr.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))e.stopPropagation()},{passive:true});
+    const g=window.gsap;
+    if(g&&window.ScrollTrigger)g.from(cards.slice(0,5),{x:120,opacity:0,stagger:.08,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:sec,start:'top 70%'}});
+  });
+});
