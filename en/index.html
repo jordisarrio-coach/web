@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Web premium de un programa online 1:1 de pérdida de grasa, estilo web de piloto de Fórmula 1 y de póster de cine. Portada gris claro con el nombre enorme y la persona recortada que, al bajar, se vuelve negra con un efecto de máscara que se revela con el cursor; línea de cambio de peso que se dibuja sola; collage de antes y después que se ordena con el scroll.">
 <meta name="description" content="6-month 1:1 program to lose fat and get rid of your belly without living in the gym or eating boring food. Strength, flexible nutrition and a check-in every week.">
 <link rel="preload" href="../assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1797387024">
+<link rel="stylesheet" href="../assets/site.css?v=1797388398">
 <style>
 /* ===== portada: piloto → detrás del cambio ===== */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--lt);color:var(--k)}
@@ -124,6 +124,8 @@ html:not([lang=es]) .hero h1{font-size:clamp(52px,5.9vw,124px)}
 .pv.food img.on{opacity:1}
 .pv .cnt{position:absolute;right:14px;top:12px;z-index:2;font:11px/1 Anton,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.85);text-shadow:0 1px 6px rgba(0,0,0,.6)}
 .pv figcaption{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--t3);margin-bottom:16px}
+.pv.seq{background:#111}
+.pv.seq canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
 .pv.sup,.pv.inv{padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 80% at 80% 0%,#1d1d1d,#0e0e0e)}
 .pv.sup ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .pv.sup li{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:#1a1a1a;border:1px solid #242424;font-size:14px;font-weight:600}
@@ -246,9 +248,9 @@ html:not([lang=es]) .hero h1{font-size:clamp(52px,5.9vw,124px)}
       <li><span class="n">02</span><h3>Flexible nutrition</h3><p>You eat what you like, fitted to your goal, with equivalent options so you never get bored.</p>
         <figure class="pv food" aria-label="Real photos of my meals, cheat meals included"><img src="../assets/food/f07.webp" alt="" loading="lazy"><img src="../assets/food/f02.webp" alt="" loading="lazy"><img src="../assets/food/f11.webp" alt="" loading="lazy"><img src="../assets/food/f09.webp" alt="" loading="lazy"><img src="../assets/food/f14.webp" alt="" loading="lazy"><img src="../assets/food/f01.webp" alt="" loading="lazy"><img src="../assets/food/f04.webp" alt="" loading="lazy"><img src="../assets/food/f16.webp" alt="" loading="lazy"><img src="../assets/food/f12.webp" alt="" loading="lazy"><img src="../assets/food/f08.webp" alt="" loading="lazy"><img src="../assets/food/f05.webp" alt="" loading="lazy"><img src="../assets/food/f10.webp" alt="" loading="lazy"><img src="../assets/food/f13.webp" alt="" loading="lazy"><img src="../assets/food/f03.webp" alt="" loading="lazy"><img src="../assets/food/f06.webp" alt="" loading="lazy"><img src="../assets/food/f15.webp" alt="" loading="lazy"><span class="cnt">01/16</span></figure></li>
       <li><span class="n">03</span><h3>Supplements</h3><p>Only what has evidence and works for you. Not a cent wasted.</p>
-        <figure class="pv sup"><figcaption>Is it worth it?</figcaption><ul><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#fff353"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" fill="none" stroke="#070707" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Creatine</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#fff353"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" fill="none" stroke="#070707" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Protein powder</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#fff353"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" fill="none" stroke="#070707" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Caffeine</li><li class="no"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#555" stroke-width="1.2"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="#777" stroke-width="1.5" stroke-linecap="round"/></svg>Fat burners</li><li class="no"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="#555" stroke-width="1.2"/><path d="M5.6 5.6l4.8 4.8M10.4 5.6l-4.8 4.8" stroke="#777" stroke-width="1.5" stroke-linecap="round"/></svg>Detox teas</li></ul></figure></li>
+        <figure class="pv seq" data-seq="../assets/seq-prot/" data-n="120" role="img" aria-label="Bote de proteína, scoop y shaker preparándose al deslizar"><canvas></canvas></figure></li>
       <li><span class="n">04</span><h3>Invisible training</h3><p>Rest, stress and daily steps: what happens outside the gym also helps you drop fat.</p>
-        <figure class="pv inv"><figcaption>Outside the gym</figcaption><div class="bar"><span>Daily steps</span><i style="--v:.86"></i></div><div class="bar"><span>Hours of sleep</span><i style="--v:.74"></i></div><div class="bar"><span>Stress under control</span><i style="--v:.62"></i></div></figure></li>
+        <figure class="pv seq" data-seq="../assets/seq-inv/" data-n="120" role="img" aria-label="Descanso, agua, pasos y constancia: el entreno que no se ve"><canvas></canvas></figure></li>
     </ol>
   </div>
 </section>
@@ -304,7 +306,7 @@ html:not([lang=es]) .hero h1{font-size:clamp(52px,5.9vw,124px)}
 <script src="../assets/vendor/gsap.min.js"></script>
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/lenis.min.js"></script>
-<script src="../assets/site.js?v=1797387024"></script>
+<script src="../assets/site.js?v=1797388398"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
@@ -411,6 +413,26 @@ addEventListener('site:ready',()=>{
     if(pv.classList.contains('sup'))tl2.from(pv.querySelectorAll('li'),{x:30,opacity:0,stagger:.08,duration:.6,ease:'expo.out'},.25);
     if(pv.classList.contains('inv'))pv.querySelectorAll('.bar i').forEach((b,k)=>{tl2.fromTo(b,{'--p':0},{'--p':()=>getComputedStyle(b).getPropertyValue('--v'),duration:1.2,ease:'expo.out'},.3+k*.12)});
     const ch=pv.querySelector('.chip');if(ch)tl2.from(ch,{y:16,opacity:0,duration:.6,ease:'back.out(2)'},.55);
+  });
+
+  /* pilares 03 y 04: secuencias de fotogramas que avanzan con el scroll */
+  document.querySelectorAll('.pv.seq').forEach(pv=>{
+    const BG='#111',BG0='rgba(17,17,17,0)',cv=pv.querySelector('canvas'),cx=cv.getContext('2d'),N=+pv.dataset.n,base=pv.dataset.seq,fr=new Array(N);
+    let target=0,cur=0,drawn=-1,raf=0,loaded=false;
+    const size=()=>{const r=pv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);drawn=-1;draw()};
+    const pick=i=>{for(let k=i;k>=0;k--)if(fr[k]&&fr[k].complete&&fr[k].naturalWidth)return fr[k];return null};
+    function draw(){const i=Math.round(cur),im=pick(i);if(!im||i===drawn&&cv.width)return;drawn=i;
+      const W=cv.width,H=cv.height,s=Math.max(W/im.naturalWidth,H*.9/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s,y=(H-h)/2,f=h*.22;
+      cx.fillStyle=BG;cx.fillRect(0,0,W,H);cx.drawImage(im,(W-w)/2,y,w,h);
+      let gr=cx.createLinearGradient(0,y,0,y+f);gr.addColorStop(0,BG);gr.addColorStop(1,BG0);cx.fillStyle=gr;cx.fillRect(0,y-1,W,f+1);
+      gr=cx.createLinearGradient(0,y+h-f,0,y+h);gr.addColorStop(0,BG0);gr.addColorStop(1,BG);cx.fillStyle=gr;cx.fillRect(0,y+h-f,W,f+1)}
+    function tick(){cur+=(target-cur)*.18;if(Math.abs(target-cur)<.05)cur=target;draw();raf=Math.abs(target-cur)>.05?requestAnimationFrame(tick):0}
+    function load(){if(loaded)return;loaded=true;
+      for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.src=base+String(i+1).padStart(3,'0')+'.webp';
+        if(i===0)im.onload=size;else im.onload=()=>{if(Math.abs(i-cur)<3){drawn=-1;draw()}};fr[i]=im}}
+    new IntersectionObserver(([e])=>{if(e.isIntersecting)load()},{rootMargin:'120% 0px'}).observe(pv);
+    addEventListener('resize',size);
+    g.to({},{scrollTrigger:{trigger:pv,start:'top 92%',end:'bottom 18%',onUpdate:st=>{target=st.progress*(N-1);if(!raf)raf=requestAnimationFrame(tick)}}});
   });
   g.from('.gift .book',{y:90,rotate:-6,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.gift',start:'top 70%'}});
   g.from('#msgs .m',{y:24,opacity:0,scale:.96,transformOrigin:'bottom left',stagger:.45,duration:.7,ease:'expo.out',scrollTrigger:{trigger:'.chat',start:'top 70%'}});
