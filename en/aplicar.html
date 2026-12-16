@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Formulario para pedir plaza en un programa de pérdida de grasa: tres pasos con barra de progreso, opciones grandes para elegir objetivo, datos de contacto y casilla de privacidad. Fondo negro con amarillo.">
 <meta name="description" content="Apply for your spot in the 1:1 fat loss program. A short 3-step form and a reply within 48 hours.">
 <link rel="preload" href="../assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1797385729">
+<link rel="stylesheet" href="../assets/site.css?v=1797386028">
 <style>
 .ap{padding:clamp(140px,17vw,200px) 0 clamp(100px,12vw,160px)}
 .ap .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,110px);align-items:start}
@@ -90,7 +90,7 @@ form.sent>*:not(.done){display:none}form.sent .done{display:block;animation:in .
         <p class="stepn">Step 3 of 3</p><h2>How can I contact you?</h2>
         <div class="two">
           <div class="field"><label for="nom">Name</label><input id="nom" name="nombre" autocomplete="given-name" required></div>
-          <div class="field"><label for="tel">WhatsApp</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          <div class="field"><label for="tel">Phone number</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
         </div>
         <div class="two">
           <div class="field"><label for="mail">Email</label><input id="mail" name="email" type="email" autocomplete="email" required></div>
@@ -109,7 +109,7 @@ form.sent>*:not(.done){display:none}form.sent .done{display:block;animation:in .
 <script src="../assets/vendor/gsap.min.js"></script>
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/lenis.min.js"></script>
-<script src="../assets/site.js?v=1797385729"></script>
+<script src="../assets/site.js?v=1797386028"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
@@ -128,7 +128,7 @@ f.addEventListener('click',e=>{if(e.target.closest('[data-next]')&&check(s))show
 const BREVO='https://d65b3183.sibforms.com/serve/MUIFAIAQAEFKm9a2lVQaeBShSBE2EW6kN7dl16o5PZ6q-3OFeHa1yzcYmF2jNPxiMehtDnBsj9HO7Ff0JBH33_uMClJ0BBppJtzdkhZ2avk-bbY3ws9DvJo9xW6VofeQ_hiffyBFiuW-K5iYs5ZvWfwUe4dO7LNPlv8kBOBNbm-Crj8QHqfLoBmSBPFNHkKMT2G_5ajt4HfU3irLYQ==';
 f.addEventListener('submit',async e=>{e.preventDefault();if(!check(2))return;
   const d=new FormData(f),v=k=>(d.get(k)||'').toString().trim().replace(/\s+/g,' ');
-  const sol=['Nombre: '+v('nombre'),'WhatsApp: '+v('tel'),'Objetivo: '+v('obj'),'Edad: '+v('edad'),'Dias: '+v('dias'),'Experiencia: '+v('exp'),'Instagram: '+(v('ig')||'-'),'Por que ahora: '+(v('msg').slice(0,600)||'-'),'Idioma web: '+document.documentElement.lang,'Fecha: '+new Date().toLocaleString('es-ES')].join(' | ');
+  const sol=['Nombre: '+v('nombre'),'Telefono: '+v('tel'),'Objetivo: '+v('obj'),'Edad: '+v('edad'),'Dias: '+v('dias'),'Experiencia: '+v('exp'),'Instagram: '+(v('ig')||'-'),'Por que ahora: '+(v('msg').slice(0,600)||'-'),'Idioma web: '+document.documentElement.lang,'Fecha: '+new Date().toLocaleString('es-ES')].join(' | ');
   const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.style.opacity=.6;
   try{await fetch(BREVO,{method:'POST',mode:'no-cors',body:new URLSearchParams({EMAIL:v('email'),SOLICITUD:sol,email_address_check:'',locale:'es'})});
     f.classList.add('sent');f.scrollIntoView({behavior:'smooth',block:'center'});
