@@ -317,3 +317,12 @@ body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
 
 .fb-hero{display:grid;place-items:center;padding:4px 0 2px}.fb-hero img{width:110px;height:auto;animation:fbwave 1.6s var(--ease) 1}
 @keyframes fbwave{0%{opacity:0;transform:translateY(16px) scale(.8)}60%{opacity:1;transform:translateY(-4px) rotate(-3deg)}100%{transform:none}}
+
+.fb-stack{position:relative;width:52px;height:52px}
+.fb-stack img{position:absolute;inset:0;margin:auto;width:50px;height:50px;object-fit:contain;animation:none}
+.fb-stack .fb-n{animation:fbbob 3s ease-in-out infinite}
+.fb-stack .fb-w{opacity:0;transform-origin:50% 90%}
+.fb-stack.wave .fb-n{animation:fbhide 1.5s ease-in-out}
+.fb-stack.wave .fb-w{animation:fbwav 1.5s ease-in-out}
+@keyframes fbhide{0%,100%{opacity:1}7%,93%{opacity:0}}
+@keyframes fbwav{0%{opacity:0;transform:rotate(0)}7%{opacity:1;transform:rotate(-4deg)}28%{transform:rotate(5deg)}48%{transform:rotate(-5deg)}68%{transform:rotate(4deg)}93%{opacity:1;transform:rotate(0)}100%{opacity:0}}

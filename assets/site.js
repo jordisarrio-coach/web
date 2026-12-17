@@ -193,7 +193,7 @@ window.addEventListener('site:ready',()=>{
 /* ===== asistente de preguntas frecuentes (sin IA): botón abajo a la derecha ===== */
 window.addEventListener('site:ready',()=>{
   const L=(document.documentElement.lang||'es').slice(0,2),B=L==='es'?'':'../';
-  const NAME='Jota';
+  const NAME='Musculitos';
   const U={
     es:{hi:'¡Hola! Soy '+NAME+', el asistente de Jordi 👋',hi2:'Elige un tema o busca tu duda:',search:'Busca tu duda…',more:'¿Tienes otra duda?',none:'No tengo esa respuesta guardada. Escríbele a Jordi y te contesta él.',cta:'Quiero empezar',ig:'Escribir a Jordi',back:'← Temas',open:'¿Dudas? Pregúntame',close:'Cerrar',role:'Asistente de Jordi'},
     en:{hi:"Hi! I'm "+NAME+", Jordi's assistant 👋",hi2:'Pick a topic or search your question:',search:'Search your question…',more:'Anything else?',none:"I don't have that answer saved. Message Jordi and he'll reply.",cta:'I want to start',ig:'Message Jordi',back:'← Topics',open:'Questions? Ask me',close:'Close',role:"Jordi's assistant"},
@@ -205,7 +205,7 @@ window.addEventListener('site:ready',()=>{
   let poseT;const pose=(n,back)=>{clearTimeout(poseT);root.querySelectorAll('.fb-j').forEach(i=>i.src=JP+n+'.webp');if(back)poseT=setTimeout(()=>pose('neutral'),back)};
   const root=document.createElement('div');root.className='fb';
   root.innerHTML=`<div class="fb-tip" aria-hidden="true">${U.open}</div>
-  <button class="fb-btn" type="button" aria-expanded="false" aria-controls="fbp" aria-label="${U.open}"><span class="fb-av">${AV}</span></button>
+  <button class="fb-btn" type="button" aria-expanded="false" aria-controls="fbp" aria-label="${U.open}"><span class="fb-av fb-stack"><img class="fb-n" src="${JP}neutral.webp" alt="" width="50" height="59"><img class="fb-w" src="${JP}saluda.webp" alt="" width="50" height="47"></span></button>
   <section class="fb-panel" id="fbp" role="dialog" aria-label="${U.role}" hidden>
     <header><span class="fb-av sm">${AV}</span><div><b>${NAME}</b><small><i></i>${U.role}</small></div><button class="fb-x" type="button" aria-label="${U.close}">×</button></header>
     <div class="fb-log" aria-live="polite" data-lenis-prevent></div>
@@ -232,5 +232,8 @@ window.addEventListener('site:ready',()=>{
   btn.onclick=()=>open(panel.hidden);root.querySelector('.fb-x').onclick=()=>open(false);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false)});
   const s=document.createElement('script');s.src=B+'assets/faq-data.js?v=1';document.head.appendChild(s);
-  setTimeout(()=>{if(panel.hidden){tip.classList.add('on');pose('saluda',2600);setTimeout(()=>tip.classList.remove('on'),6000)}},9000);
+  const stack=root.querySelector('.fb-stack');
+  setInterval(()=>{if(!panel.hidden||document.hidden)return;stack.classList.remove('wave');void stack.offsetWidth;stack.classList.add('wave')},3000);
+  const showTip=()=>{if(!panel.hidden||document.hidden)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};
+  setTimeout(showTip,6000);setInterval(showTip,30000);
 });
