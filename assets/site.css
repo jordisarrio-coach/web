@@ -268,3 +268,9 @@ body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
 @keyframes shw{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:0}}
 @keyframes sha{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 @media(max-width:760px){.shint{top:78px;right:12px;font-size:13px;padding:8px 12px 8px 10px}}
+
+.soc{display:flex;gap:10px;margin-top:4px}
+.soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#f4f4f2;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transition:background .3s,color .3s,transform .25s var(--ease2)}
+.soc a:hover{background:var(--y);color:#0a0a0a;box-shadow:none;transform:translateY(-2px)}
+.soc a:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+.soc svg{width:20px;height:20px}

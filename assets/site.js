@@ -47,13 +47,18 @@
   mbtn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu')));
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
+  const SOC = [
+    ['Instagram', 'https://www.instagram.com/jordisarrio_coach/', '<rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/>'],
+    ['YouTube', 'https://www.youtube.com/watch?v=wG2Lw0tgRSM', '<path fill="currentColor" d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2C1.1 8.9 1.1 12 1.1 12s0 3.1.4 4.8a2.8 2.8 0 0 0 2 2c1.7.4 8.5.4 8.5.4s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM9.8 15.1V8.9l5.7 3.1-5.7 3.1z"/>'],
+    ['TikTok', 'https://www.tiktok.com/@coach_jordi', '<path fill="currentColor" d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8 8 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-4.7-4.7z"/>'],
+  ];
   const ft = document.createElement('footer');
   ft.className = 'ft';
   ft.innerHTML = `<div class="w"><div class="row">
       <div><a class="logo" href="index.html"><img src="${B}assets/logo-blanco.png" alt="" width="36" height="36">Jordi Sarrió</a>
         <p class="mute" style="margin-top:18px;max-width:30ch">${L.foot}</p></div>
       <div><h4>${L.web}</h4><ul>${PAGES.map(([f, t]) => `<li><a href="${f}">${t}</a></li>`).join('')}</ul></div>
-      <div><h4>${L.follow}</h4><ul><li><a href="https://www.instagram.com/jordisarrio_coach/">Instagram</a></li><li><a href="https://www.youtube.com/watch?v=wG2Lw0tgRSM">YouTube</a></li></ul></div>
+      <div><h4>${L.follow}</h4><div class="soc">${SOC.map(([n,u,svg])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></a>`).join('')}</div></div>
       <div><h4>${L.legal}</h4><ul><li><a href="#legal">${L.l1}</a></li><li><a href="#legal">${L.l2}</a></li><li><a href="#legal">${L.l3}</a></li><li><a href="#legal">${L.l4}</a></li></ul></div>
     </div>
     <div class="big" aria-hidden="true">JORDI SARRIÓ</div>
@@ -162,20 +167,24 @@ window.addEventListener('site:ready',()=>{
   });
 });
 
-/* aviso discreto "desliza para ver más": si en 4 s no hay scroll, aparece arriba a la derecha 5 s */
+/* aviso discreto "desliza para ver más": a los 4 s si no ha bajado nada, y cada vez que pasen 30 s sin mover el ratón ni tocar nada (nunca al final de la página) */
 window.addEventListener('site:ready',()=>{
   const L=(document.documentElement.lang||'es').slice(0,2);
   const TX={es:'Desliza para ver más',en:'Scroll to see more',it:'Scorri per vedere di più',fr:'Fais défiler pour voir plus'}[L]||'Desliza para ver más';
   const CL={es:'Cerrar',en:'Close',it:'Chiudi',fr:'Fermer'}[L]||'Cerrar';
-  if(document.documentElement.scrollHeight<innerHeight*1.4)return;
   const el=document.createElement('div');el.className='shint';el.setAttribute('role','status');
   el.innerHTML='<span class="ms" aria-hidden="true"></span><span>'+TX+' <span class="ar" aria-hidden="true">↓</span></span><button type="button" aria-label="'+CL+'">×</button>';
   document.body.appendChild(el);
-  let shown=false,t1,t2;
-  const hide=()=>{el.classList.remove('on');clearTimeout(t2)};
-  const done=()=>{clearTimeout(t1);hide();removeEventListener('scroll',onS);setTimeout(()=>el.remove(),800)};
-  const onS=()=>{if(scrollY>40)done()};
-  addEventListener('scroll',onS,{passive:true});
-  el.querySelector('button').onclick=done;
-  t1=setTimeout(()=>{if(scrollY>40||shown)return;shown=true;el.classList.add('on');t2=setTimeout(done,5000)},4000);
+  const atEnd=()=>scrollY+innerHeight>=document.documentElement.scrollHeight-Math.max(300,innerHeight*.5);
+  const short=()=>document.documentElement.scrollHeight<innerHeight*1.4;
+  let hideT,idleT,firstT;
+  const hide=()=>{el.classList.remove('on');clearTimeout(hideT)};
+  const show=()=>{if(short()||atEnd()||el.classList.contains('on'))return;el.classList.add('on');clearTimeout(hideT);hideT=setTimeout(hide,5000)};
+  const arm=()=>{clearTimeout(idleT);idleT=setTimeout(show,30000)};
+  const act=()=>{if(el.classList.contains('on')&&scrollY>40)hide();arm()};
+  ['mousemove','pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,act,{passive:true}));
+  addEventListener('scroll',()=>{if(scrollY>40){clearTimeout(firstT);hide()}arm()},{passive:true});
+  el.querySelector('button').onclick=()=>{hide();arm()};
+  firstT=setTimeout(()=>{if(scrollY<=40)show()},4000);
+  arm();
 });
