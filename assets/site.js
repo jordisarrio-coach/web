@@ -167,7 +167,7 @@ window.addEventListener('site:ready',()=>{
   });
 });
 
-/* aviso discreto "desliza para ver más": a los 4 s si no ha bajado nada, y cada vez que pasen 20 s sin mover el ratón ni tocar nada (nunca al final de la página) */
+/* aviso discreto "desliza para ver más": a los 4 s si no ha bajado nada, y cada vez que pasen 20 s sin mover el ratón ni tocar nada (nunca al final de la página). Se queda mientras siga quieto, latiendo suave; desaparece al moverse */
 window.addEventListener('site:ready',()=>{
   const L=(document.documentElement.lang||'es').slice(0,2);
   const TX={es:'Desliza para ver más',en:'Scroll to see more',it:'Scorri per vedere di più',fr:'Fais défiler pour voir plus'}[L]||'Desliza para ver más';
@@ -178,10 +178,11 @@ window.addEventListener('site:ready',()=>{
   const atEnd=()=>scrollY+innerHeight>=document.documentElement.scrollHeight-Math.max(300,innerHeight*.5);
   const short=()=>document.documentElement.scrollHeight<innerHeight*1.4;
   let hideT,idleT,firstT;
-  const hide=()=>{el.classList.remove('on');clearTimeout(hideT)};
-  const show=()=>{if(short()||atEnd()||el.classList.contains('on'))return;el.classList.add('on');clearTimeout(hideT);hideT=setTimeout(hide,5000)};
+  const hide=()=>{el.classList.remove('on','pulse');clearTimeout(hideT)};
+  const show=()=>{if(short()||atEnd()||el.classList.contains('on'))return;el.classList.add('on');shownAt=Date.now();clearTimeout(hideT);hideT=setTimeout(()=>el.classList.add('pulse'),5000)};
   const arm=()=>{clearTimeout(idleT);idleT=setTimeout(show,20000)};
-  const act=()=>{if(el.classList.contains('on')&&scrollY>40)hide();arm()};
+  let shownAt=0;
+  const act=e=>{if(el.classList.contains('on')&&Date.now()-shownAt>600)hide();arm()};
   ['mousemove','pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,act,{passive:true}));
   addEventListener('scroll',()=>{if(scrollY>40){clearTimeout(firstT);hide()}arm()},{passive:true});
   el.querySelector('button').onclick=()=>{hide();arm()};

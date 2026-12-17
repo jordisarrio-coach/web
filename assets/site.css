@@ -274,3 +274,6 @@ body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
 .soc .si{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transition:background .3s,color .3s,box-shadow .3s}
 .soc svg{width:17px;height:17px}
 .soc a:hover .si{background:var(--y);color:#0a0a0a;box-shadow:none}
+
+.shint.pulse{animation:shpulse 2.4s ease-in-out infinite}
+@keyframes shpulse{0%,100%{opacity:1}50%{opacity:.55}}
