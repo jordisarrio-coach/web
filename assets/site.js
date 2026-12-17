@@ -200,7 +200,9 @@ window.addEventListener('site:ready',()=>{
     it:{hi:'Ciao! Sono '+NAME+", l'assistente di Jordi 👋",hi2:'Scegli un tema o cerca la tua domanda:',search:'Cerca la tua domanda…',more:'Altre domande?',none:'Non ho questa risposta. Scrivi a Jordi e ti risponde lui.',cta:'Voglio iniziare',ig:'Scrivi a Jordi',back:'← Temi',open:'Dubbi? Chiedimi',close:'Chiudi',role:'Assistente di Jordi'},
     fr:{hi:"Salut ! Je suis "+NAME+", l'assistant de Jordi 👋",hi2:'Choisis un thème ou cherche ta question :',search:'Cherche ta question…',more:'Une autre question ?',none:"Je n'ai pas cette réponse. Écris à Jordi, il te répondra.",cta:'Je veux commencer',ig:'Écrire à Jordi',back:'← Thèmes',open:'Des questions ? Demande-moi',close:'Fermer',role:"Assistant de Jordi"}
   }[L]||{};
-  const AV='<img src="'+B+'assets/logo-blanco.png" alt="" width="40" height="40">';
+  const JP=B+'assets/jota/',AV='<img class="fb-j" src="'+JP+'neutral.webp" alt="" width="40" height="47">';
+  ['saluda','ok','piensa'].forEach(n=>{const i=new Image();i.src=JP+n+'.webp'});
+  let poseT;const pose=(n,back)=>{clearTimeout(poseT);root.querySelectorAll('.fb-j').forEach(i=>i.src=JP+n+'.webp');if(back)poseT=setTimeout(()=>pose('neutral'),back)};
   const root=document.createElement('div');root.className='fb';
   root.innerHTML=`<div class="fb-tip" aria-hidden="true">${U.open}</div>
   <button class="fb-btn" type="button" aria-expanded="false" aria-controls="fbp" aria-label="${U.open}"><span class="fb-av">${AV}</span></button>
@@ -215,20 +217,20 @@ window.addEventListener('site:ready',()=>{
   const scroll=()=>log.scrollTo({top:log.scrollHeight,behavior:'smooth'});
   const msg=(t,me)=>{const d=document.createElement('div');d.className='fb-m'+(me?' me':'');d.innerHTML=t;log.appendChild(d);scroll();return d};
   const chips=(items)=>{const d=document.createElement('div');d.className='fb-chips';items.forEach(([lab,fn,cls])=>{const b=document.createElement('button');b.type='button';b.textContent=lab;if(cls)b.className=cls;b.onclick=fn;d.appendChild(b)});log.appendChild(d);scroll();return d};
-  const typing=(then)=>{const d=msg('<span class="fb-dots"><i></i><i></i><i></i></span>');setTimeout(()=>{d.remove();then()},650)};
+  const typing=(then)=>{pose('piensa');const d=msg('<span class="fb-dots"><i></i><i></i><i></i></span>');setTimeout(()=>{d.remove();pose('ok',1800);then()},700)};
   const ends=()=>chips([[U.cta,()=>location.href=B+'aplicar.html','pri'],[U.ig,()=>window.open('https://www.instagram.com/jordisarrio_coach/','_blank','noopener')],[U.back,topics]]);
   const answer=(q,a)=>{msg(esc(q),true);typing(()=>{msg(esc(a));setTimeout(()=>{msg(esc(U.more));ends()},250)})};
   function topics(){const F=(window.FAQ||{})[L]||(window.FAQ||{}).es||[];chips(F.map(([g,qs])=>[g,()=>{msg(esc(g),true);typing(()=>chips(qs.map(([q,a])=>[q,()=>answer(q,a)])))}]))}
   let started=false;
-  const start=()=>{if(started)return;started=true;msg(esc(U.hi));setTimeout(()=>{msg(esc(U.hi2));topics()},350)};
+  const start=()=>{if(started)return;started=true;const w=document.createElement('div');w.className='fb-hero';w.innerHTML='<img src="'+JP+'saluda.webp" alt="" width="120" height="114">';log.appendChild(w);msg(esc(U.hi));setTimeout(()=>{msg(esc(U.hi2));topics()},350)};
   const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ');
   inp.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=inp.value.trim();if(!v)return;inp.value='';msg(esc(v),true);
     const F=(window.FAQ||{})[L]||[],words=norm(v).split(/\s+/).filter(w=>w.length>2);let best=null,score=0;
     F.forEach(([g,qs])=>qs.forEach(([q,a])=>{const t=norm(q+' '+g+' '+a);const s=words.reduce((n,w)=>n+(t.includes(w)?(norm(q).includes(w)?2:1):0),0);if(s>score){score=s;best=[q,a]}}));
     typing(()=>{if(best&&score>=2){msg('<b>'+esc(best[0])+'</b><br>'+esc(best[1]))}else msg(esc(U.none));setTimeout(()=>{msg(esc(U.more));ends()},250)})});
-  const open=o=>{panel.hidden=!o;root.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);tip.classList.remove('on');if(o){start();setTimeout(()=>inp.focus({preventScroll:true}),50)}else btn.focus({preventScroll:true})};
+  const open=o=>{panel.hidden=!o;root.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);tip.classList.remove('on');if(o){pose('saluda',1800);start();setTimeout(()=>inp.focus({preventScroll:true}),50)}else btn.focus({preventScroll:true})};
   btn.onclick=()=>open(panel.hidden);root.querySelector('.fb-x').onclick=()=>open(false);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false)});
   const s=document.createElement('script');s.src=B+'assets/faq-data.js?v=1';document.head.appendChild(s);
-  setTimeout(()=>{if(panel.hidden){tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),6000)}},9000);
+  setTimeout(()=>{if(panel.hidden){tip.classList.add('on');pose('saluda',2600);setTimeout(()=>tip.classList.remove('on'),6000)}},9000);
 });
