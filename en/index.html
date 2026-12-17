@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Web premium de un programa online 1:1 de pérdida de grasa, estilo web de piloto de Fórmula 1 y de póster de cine. Portada gris claro con el nombre enorme y la persona recortada que, al bajar, se vuelve negra con un efecto de máscara que se revela con el cursor; línea de cambio de peso que se dibuja sola; collage de antes y después que se ordena con el scroll.">
 <meta name="description" content="6-month 1:1 program to lose fat and get rid of your belly without living in the gym or eating boring food. Strength, flexible nutrition and a check-in every week.">
 <link rel="preload" href="../assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1797507678">
+<link rel="stylesheet" href="../assets/site.css?v=1797522586">
 <style>
 /* ===== portada: piloto → detrás del cambio ===== */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--lt);color:var(--k)}
@@ -176,13 +176,8 @@ html:not([lang=es]) .hero h1{font-size:clamp(52px,5.9vw,124px)}
 .chat figcaption{position:absolute;left:0;right:0;top:calc(100% + 16px);text-align:center;font-size:12px;color:var(--t3);margin-top:16px}
 @media(max-width:900px){.week .w{grid-template-columns:1fr}.week li{grid-template-columns:120px 1fr}}
 
-.pv.seq{aspect-ratio:16/9;background:#e6e6e6}
-.pil>li.wide{grid-template-columns:56px minmax(0,1fr) minmax(0,1.35fr);grid-template-areas:"n h v" "n p v";row-gap:14px}
-.pil>li.wide .n{grid-area:n}.pil>li.wide h3{grid-area:h;align-self:end}.pil>li.wide p{grid-area:p;align-self:start}
-.pil>li.wide .pv{grid-area:v;max-width:none;width:100%}
-@media(max-width:900px){.pil>li.wide{grid-template-columns:44px minmax(0,1fr);grid-template-areas:"n h" "n p" "v v"}.pil>li.wide .pv{margin-top:14px}}
-@media(max-width:600px){.pil>li.wide{grid-template-columns:1fr;grid-template-areas:"n" "h" "p" "v"}}
-</style>
+.pv.seq{background:#e6e6e6}
+@media(max-width:900px){@media(max-width:600px){</style>
 <link rel="alternate" hreflang="es" href="https://jordisarrio-coach.github.io/web/index.html">
 <link rel="alternate" hreflang="en" href="https://jordisarrio-coach.github.io/web/en/index.html">
 <link rel="alternate" hreflang="it" href="https://jordisarrio-coach.github.io/web/it/index.html">
@@ -255,10 +250,10 @@ html:not([lang=es]) .hero h1{font-size:clamp(52px,5.9vw,124px)}
         <figure class="pv"><video src="../assets/fuerza.mp4" poster="../assets/fuerza-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Jordi training: one rep of six exercises"></video></figure></li>
       <li><span class="n">02</span><h3>Flexible nutrition</h3><p>You eat what you like, fitted to your goal, with equivalent options so you never get bored.</p>
         <figure class="pv food" aria-label="Real photos of my meals, cheat meals included"><img src="../assets/food3/p01.webp" alt="" loading="lazy"><img src="../assets/food3/p02.webp" alt="" loading="lazy"><img src="../assets/food3/p03.webp" alt="" loading="lazy"><img src="../assets/food3/p04.webp" alt="" loading="lazy"><img src="../assets/food3/p05.webp" alt="" loading="lazy"><img src="../assets/food3/p06.webp" alt="" loading="lazy"><img src="../assets/food3/p07.webp" alt="" loading="lazy"><img src="../assets/food3/p08.webp" alt="" loading="lazy"><img src="../assets/food3/p09.webp" alt="" loading="lazy"><img src="../assets/food3/p10.webp" alt="" loading="lazy"></figure></li>
-      <li class="wide"><span class="n">03</span><h3>Supplements</h3><p>Only what has evidence and works for you. Not a cent wasted.</p>
-        <figure class="pv seq" data-seq="../assets/seq2-prot/" data-n="120" role="img" aria-label="Bote de proteína y shaker preparándose al deslizar"><canvas></canvas></figure></li>
-      <li class="wide"><span class="n">04</span><h3>Invisible training</h3><p>Rest, stress and daily steps: what happens outside the gym also helps you drop fat.</p>
-        <figure class="pv seq" data-seq="../assets/seq2-inv/" data-n="120" role="img" aria-label="Descanso, agua y pasos: el entreno que no se ve"><canvas></canvas></figure></li>
+      <li><span class="n">03</span><h3>Supplements</h3><p>Only what has evidence and works for you. Not a cent wasted.</p>
+        <figure class="pv seq" data-seq="../assets/seq3-prot/" data-n="120" role="img" aria-label="Bote de proteína y shaker preparándose al deslizar"><canvas></canvas></figure></li>
+      <li><span class="n">04</span><h3>Invisible training</h3><p>Rest, stress and daily steps: what happens outside the gym also helps you drop fat.</p>
+        <figure class="pv seq" data-seq="../assets/seq3-inv/" data-n="120" role="img" aria-label="Descanso, agua y pasos: el entreno que no se ve"><canvas></canvas></figure></li>
     </ol>
   </div>
 </section>
@@ -314,7 +309,7 @@ html:not([lang=es]) .hero h1{font-size:clamp(52px,5.9vw,124px)}
 <script src="../assets/vendor/gsap.min.js"></script>
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/lenis.min.js"></script>
-<script src="../assets/site.js?v=1797507678"></script>
+<script src="../assets/site.js?v=1797522586"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
