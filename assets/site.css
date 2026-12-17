@@ -256,3 +256,15 @@ body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
 @media(max-width:760px){.t-head{grid-template-columns:1fr}.t-meta{justify-items:start;text-align:left}}
 
 .tcard .tst svg{fill:var(--y);stroke:#0a0a0a;stroke-width:1.3;stroke-linejoin:round}
+
+/* ===== aviso "desliza para ver más" ===== */
+.shint{position:fixed;top:92px;right:20px;z-index:79;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(10,10,10,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 18px 40px -18px rgba(0,0,0,.7);color:#f4f4f2;font:600 14px/1 Archivo,sans-serif;letter-spacing:.01em;opacity:0;transform:translateY(-12px) scale(.96);pointer-events:none;transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.shint.on{opacity:1;transform:none;pointer-events:auto}
+.shint .ms{position:relative;flex:none;width:18px;height:28px;border-radius:10px;box-shadow:inset 0 0 0 1.6px #f4f4f2}
+.shint .ms::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:6px;margin-left:-2px;border-radius:2px;background:var(--y);animation:shw 1.6s cubic-bezier(.65,0,.35,1) infinite}
+.shint .ar{display:inline-block;color:var(--y);animation:sha 1.6s cubic-bezier(.65,0,.35,1) infinite}
+.shint button{all:unset;cursor:pointer;margin-left:2px;width:22px;height:22px;display:grid;place-items:center;border-radius:50%;color:#9a9a96;font-size:15px}
+.shint button:hover{color:#fff;background:rgba(255,255,255,.1)}
+@keyframes shw{0%{transform:translateY(0);opacity:1}70%{transform:translateY(10px);opacity:0}100%{transform:translateY(0);opacity:0}}
+@keyframes sha{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media(max-width:760px){.shint{top:78px;right:12px;font-size:13px;padding:8px 12px 8px 10px}}

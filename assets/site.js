@@ -161,3 +161,21 @@ window.addEventListener('site:ready',()=>{
     if(g&&window.ScrollTrigger)g.from(cards.slice(0,5),{y:50,opacity:0,stagger:.08,duration:1.1,ease:'expo.out',clearProps:'transform,opacity',scrollTrigger:{trigger:sec,start:'top 80%',once:true}});
   });
 });
+
+/* aviso discreto "desliza para ver más": si en 4 s no hay scroll, aparece arriba a la derecha 5 s */
+window.addEventListener('site:ready',()=>{
+  const L=(document.documentElement.lang||'es').slice(0,2);
+  const TX={es:'Desliza para ver más',en:'Scroll to see more',it:'Scorri per vedere di più',fr:'Fais défiler pour voir plus'}[L]||'Desliza para ver más';
+  const CL={es:'Cerrar',en:'Close',it:'Chiudi',fr:'Fermer'}[L]||'Cerrar';
+  if(document.documentElement.scrollHeight<innerHeight*1.4)return;
+  const el=document.createElement('div');el.className='shint';el.setAttribute('role','status');
+  el.innerHTML='<span class="ms" aria-hidden="true"></span><span>'+TX+' <span class="ar" aria-hidden="true">↓</span></span><button type="button" aria-label="'+CL+'">×</button>';
+  document.body.appendChild(el);
+  let shown=false,t1,t2;
+  const hide=()=>{el.classList.remove('on');clearTimeout(t2)};
+  const done=()=>{clearTimeout(t1);hide();removeEventListener('scroll',onS);setTimeout(()=>el.remove(),800)};
+  const onS=()=>{if(scrollY>40)done()};
+  addEventListener('scroll',onS,{passive:true});
+  el.querySelector('button').onclick=done;
+  t1=setTimeout(()=>{if(scrollY>40||shown)return;shown=true;el.classList.add('on');t2=setTimeout(done,5000)},4000);
+});
