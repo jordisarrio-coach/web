@@ -277,3 +277,40 @@ body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
 
 .shint.pulse{animation:shpulse 2.4s ease-in-out infinite}
 @keyframes shpulse{0%,100%{opacity:1}50%{opacity:.55}}
+
+/* ===== asistente ===== */
+.fb{position:fixed;right:20px;bottom:20px;z-index:80;font-family:Archivo,sans-serif}
+.fb-btn{all:unset;cursor:pointer;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#0a0a0a;box-shadow:0 0 0 2px var(--y),0 18px 40px -12px rgba(0,0,0,.7);transition:transform .35s var(--ease)}
+.fb-btn:hover{transform:translateY(-3px) scale(1.04)}.fb-btn:active{transform:scale(.95)}
+.fb-btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.fb-av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.fb-av img{width:34px;height:34px;object-fit:contain;animation:fbbob 3.2s ease-in-out infinite}
+.fb-av.sm{width:40px;height:40px;background:#0a0a0a;box-shadow:0 0 0 2px var(--y)}.fb-av.sm img{width:26px;height:26px;animation:none}
+@keyframes fbbob{0%,100%{transform:translateY(1px) rotate(-2deg)}50%{transform:translateY(-2px) rotate(2deg)}}
+.fb-tip{position:absolute;right:76px;bottom:14px;white-space:nowrap;padding:10px 14px;border-radius:14px 14px 4px 14px;background:#fff;color:#0a0a0a;font-weight:600;font-size:14px;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);opacity:0;transform:translateX(8px);pointer-events:none;transition:opacity .4s,transform .5s var(--ease)}
+.fb-tip.on{opacity:1;transform:none}
+.fb-panel{position:absolute;right:0;bottom:80px;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100vh - 140px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#f4f4f2;color:#0a0a0a;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.06);transform-origin:100% 100%;animation:fbin .45s var(--ease)}
+.fb-panel[hidden]{display:none}
+@keyframes fbin{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.fb-panel header{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:#0a0a0a;color:#f4f4f2}
+.fb-panel header div{flex:1;display:grid;gap:2px}.fb-panel header b{font-size:16px}
+.fb-panel header small{display:flex;align-items:center;gap:6px;color:#a4a4a0;font-size:12.5px}
+.fb-panel header small i{width:7px;height:7px;border-radius:50%;background:#3ddc84}
+.fb-x{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:22px;color:#c9c9c5}
+.fb-x:hover{background:rgba(255,255,255,.1);color:#fff}.fb-x:focus-visible{outline:2px solid var(--y)}
+.fb-log{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain}
+.fb-m{max-width:86%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#fff;font-size:14.5px;line-height:1.5;box-shadow:0 1px 0 rgba(0,0,0,.05);animation:fbm .35s var(--ease)}
+.fb-m.me{align-self:flex-end;background:#0a0a0a;color:#f4f4f2;border-radius:16px 16px 4px 16px}
+@keyframes fbm{from{opacity:0;transform:translateY(6px)}}
+.fb-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.fb-chips button{all:unset;cursor:pointer;padding:8px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);font-size:13.5px;font-weight:600;line-height:1.25;transition:background .2s,box-shadow .2s}
+.fb-chips button:hover{box-shadow:inset 0 0 0 1.5px #0a0a0a}
+.fb-chips button.pri{background:var(--y);box-shadow:none}
+.fb-chips button:focus-visible{outline:2px solid #0a0a0a;outline-offset:2px}
+.fb-dots{display:inline-flex;gap:4px;padding:3px 0}.fb-dots i{width:6px;height:6px;border-radius:50%;background:#9a9a96;animation:fbd 1s infinite}
+.fb-dots i:nth-child(2){animation-delay:.15s}.fb-dots i:nth-child(3){animation-delay:.3s}
+@keyframes fbd{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.fb-panel footer{padding:10px;border-top:1px solid rgba(0,0,0,.08);background:#fff}
+.fb-panel input{all:unset;box-sizing:border-box;width:100%;padding:11px 14px;border-radius:999px;background:#f1f1ee;font-size:14.5px}
+.fb-panel input:focus-visible{box-shadow:inset 0 0 0 1.5px #0a0a0a}
+@media(max-width:760px){.fb{right:14px;bottom:124px}.fb-btn{width:56px;height:56px}.fb-panel{bottom:68px;height:min(500px,calc(100vh - 230px))}}
