@@ -205,7 +205,7 @@ window.addEventListener('site:ready',()=>{
   let poseT;const pose=(n,back)=>{clearTimeout(poseT);root.querySelectorAll('.fb-j').forEach(i=>i.src=JP+n+'.webp');if(back)poseT=setTimeout(()=>pose('neutral'),back)};
   const root=document.createElement('div');root.className='fb';
   root.innerHTML=`<div class="fb-tip" aria-hidden="true">${U.open}</div>
-  <button class="fb-btn" type="button" aria-expanded="false" aria-controls="fbp" aria-label="${U.open}"><span class="fb-av fb-stack"><img class="fb-n" src="${JP}neutral.webp" alt="" width="50" height="59"><img class="fb-w" src="${JP}saluda.webp" alt="" width="50" height="47"></span></button>
+  <button class="fb-btn" type="button" aria-expanded="false" aria-controls="fbp" aria-label="${U.open}"><span class="fb-mas" aria-hidden="true"><span class="awk"><img src="${JP}body.webp" alt="" width="58" height="55"><img class="hd" src="${JP}hand.webp" alt="" width="58" height="55"></span><span class="slp"><img src="${JP}duerme.webp" alt="" width="58" height="49"><i class="bub"></i><b class="z z1">z</b><b class="z z2">z</b><b class="z z3">Z</b></span></span></button>
   <section class="fb-panel" id="fbp" role="dialog" aria-label="${U.role}" hidden>
     <header><span class="fb-av sm">${AV}</span><div><b>${NAME}</b><small><i></i>${U.role}</small></div><button class="fb-x" type="button" aria-label="${U.close}">×</button></header>
     <div class="fb-log" aria-live="polite" data-lenis-prevent></div>
@@ -228,12 +228,17 @@ window.addEventListener('site:ready',()=>{
     const F=(window.FAQ||{})[L]||[],words=norm(v).split(/\s+/).filter(w=>w.length>2);let best=null,score=0;
     F.forEach(([g,qs])=>qs.forEach(([q,a])=>{const t=norm(q+' '+g+' '+a);const s=words.reduce((n,w)=>n+(t.includes(w)?(norm(q).includes(w)?2:1):0),0);if(s>score){score=s;best=[q,a]}}));
     typing(()=>{if(best&&score>=2){msg('<b>'+esc(best[0])+'</b><br>'+esc(best[1]))}else msg(esc(U.none));setTimeout(()=>{msg(esc(U.more));ends()},250)})});
-  const open=o=>{panel.hidden=!o;root.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);tip.classList.remove('on');if(o){pose('saluda',1800);start();setTimeout(()=>inp.focus({preventScroll:true}),50)}else btn.focus({preventScroll:true})};
+  const open=o=>{wake();panel.hidden=!o;root.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);tip.classList.remove('on');if(o){pose('saluda',1800);start();setTimeout(()=>inp.focus({preventScroll:true}),50)}else btn.focus({preventScroll:true})};
   btn.onclick=()=>open(panel.hidden);root.querySelector('.fb-x').onclick=()=>open(false);
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false)});
   const s=document.createElement('script');s.src=B+'assets/faq-data.js?v=1';document.head.appendChild(s);
-  const stack=root.querySelector('.fb-stack');
-  setInterval(()=>{if(!panel.hidden||document.hidden)return;stack.classList.remove('wave');void stack.offsetWidth;stack.classList.add('wave')},3000);
+  /* despierto: saluda en bucle. A los 10 s sin acercarse ni pulsar, se duerme; al acercar el ratón se despierta */
+  let sleepT;
+  const wake=()=>{if(root.classList.contains('sleep')){root.classList.remove('sleep');root.classList.add('woke');setTimeout(()=>root.classList.remove('woke'),700)}clearTimeout(sleepT);sleepT=setTimeout(()=>{if(panel.hidden)root.classList.add('sleep')},10000)};
+  const near=(x,y,r)=>{const b=btn.getBoundingClientRect();return Math.hypot(x-(b.left+b.width/2),y-(b.top+b.height/2))<r};
+  addEventListener('mousemove',e=>{if(near(e.clientX,e.clientY,190))wake()},{passive:true});
+  addEventListener('touchstart',e=>{const t=e.touches[0];if(t&&near(t.clientX,t.clientY,130))wake()},{passive:true});
+  btn.addEventListener('focus',wake);wake();
   const showTip=()=>{if(!panel.hidden||document.hidden)return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};
   setTimeout(showTip,6000);setInterval(showTip,30000);
 });

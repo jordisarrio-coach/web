@@ -318,11 +318,23 @@ body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
 .fb-hero{display:grid;place-items:center;padding:4px 0 2px}.fb-hero img{width:110px;height:auto;animation:fbwave 1.6s var(--ease) 1}
 @keyframes fbwave{0%{opacity:0;transform:translateY(16px) scale(.8)}60%{opacity:1;transform:translateY(-4px) rotate(-3deg)}100%{transform:none}}
 
-.fb-stack{position:relative;width:52px;height:52px}
-.fb-stack img{position:absolute;inset:0;margin:auto;width:50px;height:50px;object-fit:contain;animation:none}
-.fb-stack .fb-n{animation:fbbob 3s ease-in-out infinite}
-.fb-stack .fb-w{opacity:0;transform-origin:50% 90%}
-.fb-stack.wave .fb-n{animation:fbhide 1.5s ease-in-out}
-.fb-stack.wave .fb-w{animation:fbwav 1.5s ease-in-out}
-@keyframes fbhide{0%,100%{opacity:1}7%,93%{opacity:0}}
-@keyframes fbwav{0%{opacity:0;transform:rotate(0)}7%{opacity:1;transform:rotate(-4deg)}28%{transform:rotate(5deg)}48%{transform:rotate(-5deg)}68%{transform:rotate(4deg)}93%{opacity:1;transform:rotate(0)}100%{opacity:0}}
+
+
+.fb-mas{position:relative;display:block;width:58px;height:58px}
+.fb-mas .awk,.fb-mas .slp{position:absolute;inset:0;transition:opacity .35s ease,transform .45s var(--ease)}
+.fb-mas .awk img{position:absolute;left:0;top:2px;width:58px;height:55px}
+.fb-mas .awk{animation:fbbob 2.4s ease-in-out infinite}
+.fb-mas .hd{transform-origin:15.2% 41%;animation:fbhand 2.4s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes fbhand{0%,62%,100%{transform:rotate(0)}10%{transform:rotate(16deg)}22%{transform:rotate(-6deg)}34%{transform:rotate(16deg)}46%{transform:rotate(-4deg)}}
+.fb-mas .slp{opacity:0;transform:scale(.9)}
+.fb-mas .slp img{position:absolute;left:0;top:6px;width:58px;height:49px;transform-origin:50% 100%;animation:fbbreath 3s ease-in-out infinite}
+@keyframes fbbreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,.95)}}
+.fb-mas .bub{position:absolute;left:50%;top:52%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 30%,rgba(255,255,255,.75) 60%,rgba(200,230,255,.7));box-shadow:inset 0 0 0 1.2px #0a0a0a;transform:scale(.15);transform-origin:20% 80%;animation:fbbub 3s ease-in-out infinite}
+@keyframes fbbub{0%{transform:scale(.15) translate(0,0)}55%{transform:scale(1) translate(-3px,-4px)}62%{transform:scale(1.08) translate(-3px,-4px);opacity:1}66%{transform:scale(1.25) translate(-3px,-4px);opacity:0}100%{opacity:0;transform:scale(.15)}}
+.fb-mas .z{position:absolute;left:12px;top:6px;font:400 12px/1 Anton,sans-serif;color:#0a0a0a;opacity:0;animation:fbz 3s ease-out infinite}
+.fb-mas .z2{animation-delay:1s;font-size:11px}.fb-mas .z3{animation-delay:2s;font-size:15px}
+@keyframes fbz{0%{opacity:0;transform:translate(4px,8px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translate(-5px,-7px) scale(1.1)}}
+.fb.sleep .fb-mas .awk{opacity:0;transform:scale(.9)}
+.fb.sleep .fb-mas .slp{opacity:1;transform:none}
+.fb.woke .fb-mas .awk{animation:fbjump .6s var(--ease)}
+@keyframes fbjump{0%{transform:translateY(4px) scale(.9)}45%{transform:translateY(-6px) scale(1.06)}100%{transform:none}}
