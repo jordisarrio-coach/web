@@ -158,6 +158,6 @@ window.addEventListener('site:ready',()=>{
     addEventListener('pointerup',()=>{if(!down)return;down=false;tr.classList.remove('drag');const st=step();tr.scrollTo({left:Math.round(tr.scrollLeft/st)*st,behavior:'smooth'})});
     tr.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))e.stopPropagation()},{passive:true});
     const g=window.gsap;
-    if(g&&window.ScrollTrigger)g.from(cards.slice(0,5),{x:120,opacity:0,stagger:.08,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:sec,start:'top 70%'}});
+    if(g&&window.ScrollTrigger)g.from(cards.slice(0,5),{y:50,opacity:0,stagger:.08,duration:1.1,ease:'expo.out',clearProps:'transform,opacity',scrollTrigger:{trigger:sec,start:'top 80%',once:true}});
   });
 });
