@@ -205,7 +205,7 @@ window.addEventListener('site:ready',()=>{
   let poseT;const pose=(n,back)=>{clearTimeout(poseT);root.querySelectorAll('.fb-j').forEach(i=>i.src=JP+n+'.webp');if(back)poseT=setTimeout(()=>pose('neutral'),back)};
   const root=document.createElement('div');root.className='fb';
   root.innerHTML=`<div class="fb-tip" aria-hidden="true">${U.open}</div>
-  <button class="fb-btn" type="button" aria-expanded="false" aria-controls="fbp" aria-label="${U.open}"><span class="fb-mas" aria-hidden="true"><span class="awk"><img src="${JP}body.webp" alt="" width="58" height="55"><img class="hd" src="${JP}hand.webp" alt="" width="58" height="55"></span><span class="slp"><img src="${JP}duerme.webp" alt="" width="58" height="49"><i class="bub"></i><b class="z z1">z</b><b class="z z2">z</b><b class="z z3">Z</b></span></span></button>
+  <button class="fb-btn" type="button" aria-expanded="false" aria-controls="fbp" aria-label="${U.open}"><span class="fb-mas" aria-hidden="true"><span class="awk"><img src="${JP}body.webp" alt="" width="58" height="55"><img class="hd" src="${JP}hand.webp" alt="" width="58" height="55"></span><span class="slp"><img src="${JP}duerme.webp" alt="" width="62" height="39"><i class="bub"></i><b class="z z1">z</b><b class="z z2">z</b><b class="z z3">Z</b></span></span></button>
   <section class="fb-panel" id="fbp" role="dialog" aria-label="${U.role}" hidden>
     <header><span class="fb-av sm">${AV}</span><div><b>${NAME}</b><small><i></i>${U.role}</small></div><button class="fb-x" type="button" aria-label="${U.close}">×</button></header>
     <div class="fb-log" aria-live="polite" data-lenis-prevent></div>
