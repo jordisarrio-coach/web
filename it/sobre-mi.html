@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Página sobre mí de un coach de pérdida de grasa: retrato con fondo amarillo, historia en capítulos con fotos que cambian al hacer scroll (flaco, 91 kg, 75 kg) y formación. Fondo negro premium.">
 <meta name="description" content="Chi è Jordi Sarrió: da ragazzo magro a 91 kg, a 75 kg definito e oggi 91 kg con molto più muscolo. Perché aiuta gli altri a perdere grasso.">
 <link rel="preload" href="../assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1797983622">
+<link rel="stylesheet" href="../assets/site.css?v=1797983771">
 <style>
 .ph .w{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,5vw,80px);align-items:center}
 .ph .por{justify-self:center;width:min(440px,100%);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 50px 120px -40px rgba(255,243,83,.4)}
@@ -50,21 +50,24 @@
 .why .meta>div{display:grid;justify-items:center;align-content:start}
 .why .meta b{display:block;margin:26px 0 10px;font-size:20px;line-height:1.25}
 .why .meta p{color:var(--t2);max-width:32ch;text-wrap:balance}
-/* stickers: borde blanco troquelado y movimiento propio */
-.stk{display:block;width:clamp(112px,10vw,140px);aspect-ratio:1}
-.stk svg{width:100%;height:100%;overflow:visible;transform:rotate(var(--r,0deg));filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 12px 12px rgba(0,0,0,.55))}
-.stk .cap{transform-origin:60px 70px;animation:stcap 4.4s cubic-bezier(.45,0,.4,1) infinite}
-@keyframes stcap{0%,52%,100%{transform:none}58%{transform:translateY(3px) scale(1.04,.94)}72%{transform:translateY(-22px) rotate(-13deg)}86%{transform:translateY(2px) scale(1.03,.96)}93%{transform:translateY(-2px)}}
-.stk .tas{transform-origin:97px 47px;animation:sttas 2.2s ease-in-out infinite}
-@keyframes sttas{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(13deg)}}
-.stk .ck1,.stk .ck2,.stk .ck3{stroke-dasharray:1;stroke-dashoffset:1;animation:stck 4.4s cubic-bezier(.65,0,.35,1) infinite}
-.stk .ck2{animation-delay:.45s}.stk .ck3{animation-delay:.9s}
-@keyframes stck{0%,8%{stroke-dashoffset:1}20%,82%{stroke-dashoffset:0;opacity:1}90%{stroke-dashoffset:0;opacity:0}91%,100%{stroke-dashoffset:1;opacity:0}}
-.stk .brd{transform-origin:60px 12px;animation:stbrd 4.4s ease-in-out infinite}
-@keyframes stbrd{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
-.stk .kb{transform-origin:60px 8px;animation:stkb 2.2s ease-in-out infinite}
-@keyframes stkb{0%,100%{transform:rotate(15deg)}50%{transform:rotate(-15deg)}}
-@media(max-width:700px){.why .meta{grid-template-columns:1fr;gap:52px}.stk{width:124px}}
+/* iconos animados: mismo trazo que los de Preguntas */
+.stk{display:block;width:clamp(96px,8.5vw,128px);aspect-ratio:1}
+.stk svg{width:100%;height:100%;overflow:visible;fill:none;stroke:#f4f4f2;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stk .yf{fill:var(--y);stroke:var(--y)}.stk .yk{stroke:var(--y);stroke-width:3}
+.stk .sh{fill:rgba(255,255,255,.18);stroke:none;transform-origin:32px 57px;animation:stsh 3.6s cubic-bezier(.65,0,.35,1) infinite}
+.stk .cap{animation:stcap 3.6s cubic-bezier(.65,0,.35,1) infinite;transform-origin:32px 32px}
+@keyframes stcap{0%,100%{transform:translateY(4px)}45%,58%{transform:translateY(-7px) rotate(-7deg)}}
+@keyframes stsh{0%,100%{transform:scaleX(1);opacity:1}45%,58%{transform:scaleX(.6);opacity:.4}}
+.stk .tas{transform-origin:52px 25px;animation:sttas 1.8s ease-in-out infinite}
+@keyframes sttas{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+.stk .ck{stroke-dasharray:1;stroke-dashoffset:1;animation:stck 4s cubic-bezier(.65,0,.35,1) infinite}
+.stk .c2{animation-delay:.4s}.stk .c3{animation-delay:.8s}
+@keyframes stck{0%,8%{stroke-dashoffset:1;opacity:1}22%,75%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:1;opacity:0}}
+.stk .brd{animation:stbrd 3.6s ease-in-out infinite}
+@keyframes stbrd{0%,100%{transform:translateY(2px)}50%{transform:translateY(-2px)}}
+.stk .kb{transform-origin:32px 6px;animation:stkb 2.6s ease-in-out infinite}
+@keyframes stkb{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+@media(max-width:700px){.why .meta{grid-template-columns:1fr;gap:52px}.stk{width:104px}}
 </style>
 <link rel="alternate" hreflang="es" href="https://jordisarrio-coach.github.io/web/sobre-mi.html">
 <link rel="alternate" hreflang="en" href="https://jordisarrio-coach.github.io/web/en/sobre-mi.html">
@@ -118,9 +121,9 @@
       <rect x="20" y="360" width="200" height="30" rx="11" fill="url(#wood)" stroke="#3a3a3c"/><rect x="28" y="364" width="184" height="3" rx="1.5" fill="#fff" opacity=".1"/>
     </svg></figure></div>
     <div class="meta">
-      <div class="fade"><span class="stk" style="--r:-6deg" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="cap"><path d="M31 54v24c0 14 58 14 58 0V54L60 67z" fill="#0a0a0a"/><path d="M31 71c0 14 58 14 58 0v7c0 14-58 14-58 0z" fill="#fff353"/><path d="M60 20 112 44 60 68 8 44z" fill="#1c1c1e" stroke="#1c1c1e" stroke-width="4" stroke-linejoin="round"/><path d="M60 24 103 44" fill="none" stroke="#4a4a4e" stroke-width="2" stroke-linecap="round"/><path d="M60 43l37 4" fill="none" stroke="#fff353" stroke-width="3" stroke-linecap="round"/><ellipse cx="60" cy="43" rx="5" ry="3.2" fill="#fff353"/><g class="tas"><path d="M97 47v24" stroke="#fff353" stroke-width="3" stroke-linecap="round"/><path d="M93 70h8l3 19H90z" fill="#fff353" stroke="#fff353" stroke-width="2" stroke-linejoin="round"/><path d="M92 74h10" stroke="#0a0a0a" stroke-width="2.4"/></g></g></svg></span><b>Formazione</b><p>Frequento il 4º anno di Scienze dell’Attività Fisica e dello Sport all’Università di Valencia.</p></div>
-      <div class="fade" data-d="1"><span class="stk" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="brd"><rect x="22" y="16" width="76" height="94" rx="13" fill="#0a0a0a"/><rect x="30" y="27" width="60" height="75" rx="6" fill="#f4f4f2"/><rect x="43" y="9" width="34" height="17" rx="7" fill="#fff353" stroke="#0a0a0a" stroke-width="3"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M58 45h23M58 65h23M58 85h16" stroke="#b9b9b4" stroke-width="4.5"/><g stroke="#cfcfca" stroke-width="2"><rect x="37" y="38" width="14" height="14" rx="4"/><rect x="37" y="58" width="14" height="14" rx="4"/><rect x="37" y="78" width="14" height="14" rx="4"/></g><g stroke="#0a0a0a" stroke-width="4.2"><path class="ck1" pathLength="1" d="M39 45l4 4 9-11"/><path class="ck2" pathLength="1" d="M39 65l4 4 9-11"/><path class="ck3" pathLength="1" d="M39 85l4 4 9-11"/></g></g></g></svg></span><b>Come lavoro</b><p>Posti limitati per darti la massima attenzione 1:1, con revisione ogni settimana e un piano che si adatta alla tua vita.</p></div>
-      <div class="fade" data-d="2"><span class="stk" style="--r:6deg" aria-hidden="true"><svg viewBox="0 0 120 120"><g class="kb"><path d="M42 56 36 27C34 14 43 11 60 11s26 3 24 16l-6 29" fill="none" stroke="#1c1c1e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 42c23 0 35 15 35 33 0 14-7 24-15 31H40c-8-7-15-17-15-31 0-18 12-33 35-33z" fill="#0a0a0a"/><circle cx="60" cy="75" r="17" fill="#fff353"/><path d="M53 75.500l5 5 10-11" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 70c1-9 6-15 13-18" fill="none" stroke="#5a5a5e" stroke-width="3" stroke-linecap="round"/></g></svg></span><b>Do il buon esempio</b><p>Mi alleno con la forza e mangio flessibile, come i miei assistiti. Quello che ti chiedo l’ho provato prima su di me.</p></div>
+      <div class="fade"><span class="stk" aria-hidden="true"><svg viewBox="0 0 64 64"><ellipse class="sh" cx="32" cy="57" rx="16" ry="2.2"/><g class="cap"><path d="M17 30v12c0 7 30 7 30 0V30"/><path d="M32 12 58 24 32 36 6 24z" fill="#0e0e0e"/><path d="M32 24l20 2" stroke="#fff353"/><circle class="yf" cx="32" cy="24" r="1.600"/><g class="tas"><path d="M52 26v11" stroke="#fff353"/><path class="yf" d="M50.500 37h3l1.500 8h-6z"/></g></g></svg></span><b>Formazione</b><p>Frequento il 4º anno di Scienze dell’Attività Fisica e dello Sport all’Università di Valencia.</p></div>
+      <div class="fade" data-d="1"><span class="stk" aria-hidden="true"><svg viewBox="0 0 64 64"><g class="brd"><rect x="12" y="11" width="40" height="46" rx="7"/><rect class="yf" x="24" y="7" width="16" height="8" rx="3"/><path d="M33 26h11M33 36h11M33 46h7"/><path class="yk ck" pathLength="1" d="M19 26l3 3 6-7"/><path class="yk ck c2" pathLength="1" d="M19 36l3 3 6-7"/><path class="yk ck c3" pathLength="1" d="M19 46l3 3 6-7"/></g></svg></span><b>Come lavoro</b><p>Posti limitati per darti la massima attenzione 1:1, con revisione ogni settimana e un piano che si adatta alla tua vita.</p></div>
+      <div class="fade" data-d="2"><span class="stk" aria-hidden="true"><svg viewBox="0 0 64 64"><g class="kb"><path d="M22.500 28 19 14c-1-5 3-7 13-7s14 2 13 7l-3.500 14"/><path d="M27 25l-2-9c-.4-2.500 1.500-3 7-3s7.400.5 7 3l-2 9"/><path d="M32 24c12 0 18 8 18 17 0 7-3 12-7 15H21c-4-3-7-8-7-15 0-9 6-17 18-17z" fill="#0e0e0e"/><circle class="yf" cx="32" cy="41" r="7.500"/></g></svg></span><b>Do il buon esempio</b><p>Mi alleno con la forza e mangio flessibile, come i miei assistiti. Quello che ti chiedo l’ho provato prima su di me.</p></div>
     </div>
   </div>
 </section>
@@ -136,7 +139,7 @@
 <script src="../assets/vendor/gsap.min.js"></script>
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/lenis.min.js"></script>
-<script src="../assets/site.js?v=1797983622"></script>
+<script src="../assets/site.js?v=1797983771"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
