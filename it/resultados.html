@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Galería de antes y después de asesorados de un programa de pérdida de grasa, cada foto en un marco de móvil con borde amarillo sobre fondo negro. Las fotos entran deslizándose al hacer scroll.">
 <meta name="description" content="Cambiamenti fisici reali dei clienti del programma 1:1 di perdita di grasso di Jordi Sarrió.">
 <link rel="preload" href="../assets/fonts/archivo-black-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1797626895">
+<link rel="stylesheet" href="../assets/site.css?v=1797983318">
 <style>
 .ph .lede{max-width:44ch}
 .gal{padding:0 0 clamp(90px,12vw,160px);overflow-x:clip}
@@ -57,7 +57,7 @@
 <script src="../assets/vendor/gsap.min.js"></script>
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/lenis.min.js"></script>
-<script src="../assets/site.js?v=1797626895"></script>
+<script src="../assets/site.js?v=1797983318"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
@@ -66,7 +66,7 @@ addEventListener('site:ready',()=>{
   /* abanico de móviles del inicio */
   const fp=g.utils.toArray('.fan .iph');
   g.set(fp,{xPercent:-50,yPercent:-50});
-  g.fromTo(fp,{x:0,rotate:0,y:80,opacity:0},{x:i=>(i-1)*170,y:i=>i===1?-20:30,rotate:i=>(i-1)*10,opacity:1,duration:1.4,ease:'expo.out',stagger:.1,delay:.4});
+  g.fromTo(fp,{x:0,rotate:0,y:80,opacity:0},{x:i=>(i-1)*Math.min(170,innerWidth*.285),y:i=>i===1?-20:30,rotate:i=>(i-1)*10,opacity:1,duration:1.4,ease:'expo.out',stagger:.1,delay:.4});
   g.to(fp,{y:i=>i===1?-60:-10,rotate:i=>(i-1)*14,ease:'none',scrollTrigger:{trigger:'.phx',start:'top top',end:'bottom top',scrub:true}});
   /* galería: cada pareja entra con giro 3D y las columnas flotan a distinta velocidad */
   g.utils.toArray('.pair').forEach((p,i)=>{
@@ -75,7 +75,7 @@ addEventListener('site:ready',()=>{
     tl.from(a,{y:120,rotateY:35,rotateZ:-8,opacity:0,duration:1.2,ease:'expo.out',transformPerspective:900})
       .from(b,{y:160,rotateY:-35,rotateZ:8,opacity:0,duration:1.2,ease:'expo.out',transformPerspective:900},.12)
       .from(p.querySelectorAll('.tag'),{y:14,opacity:0,stagger:.1,duration:.5,ease:'back.out(2)'},.6);
-    g.fromTo(p,{y:[40,90,20][i%3]},{y:[-40,-90,-20][i%3],ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:true}});
+    if(innerWidth>760)g.fromTo(p,{y:[40,90,20][i%3]},{y:[-40,-90,-20][i%3],ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'bottom top',scrub:true}});
     p.querySelectorAll('img').forEach(im=>g.fromTo(im,{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'center 40%',scrub:true}}));
   });
 });

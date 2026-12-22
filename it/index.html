@@ -8,7 +8,7 @@
 <meta name="claude:search" content="Web premium de un programa online 1:1 de pérdida de grasa, estilo web de piloto de Fórmula 1 y de póster de cine. Portada gris claro con el nombre enorme y la persona recortada que, al bajar, se vuelve negra con un efecto de máscara que se revela con el cursor; línea de cambio de peso que se dibuja sola; collage de antes y después que se ordena con el scroll.">
 <meta name="description" content="Programma 1:1 di 6 mesi per perdere grasso e togliere la pancia senza vivere in palestra né mangiare noioso. Forza, alimentazione flessibile e revisione ogni settimana.">
 <link rel="preload" href="../assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1797626895">
+<link rel="stylesheet" href="../assets/site.css?v=1797983318">
 <style>
 /* ===== portada: piloto → detrás del cambio ===== */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--lt);color:var(--k)}
@@ -177,7 +177,7 @@ html:not([lang=es]) .hero h1{font-size:clamp(52px,5.9vw,124px)}
 @media(max-width:900px){.week .w{grid-template-columns:1fr}.week li{grid-template-columns:120px 1fr}}
 
 .pv.seq{background:#e6e6e6}
-@media(max-width:900px){@media(max-width:600px){</style>
+</style>
 <link rel="alternate" hreflang="es" href="https://jordisarrio-coach.github.io/web/index.html">
 <link rel="alternate" hreflang="en" href="https://jordisarrio-coach.github.io/web/en/index.html">
 <link rel="alternate" hreflang="it" href="https://jordisarrio-coach.github.io/web/it/index.html">
@@ -309,7 +309,7 @@ html:not([lang=es]) .hero h1{font-size:clamp(52px,5.9vw,124px)}
 <script src="../assets/vendor/gsap.min.js"></script>
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/lenis.min.js"></script>
-<script src="../assets/site.js?v=1797626895"></script>
+<script src="../assets/site.js?v=1797983318"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
@@ -378,13 +378,15 @@ addEventListener('site:ready',()=>{
   const pairs=g.utils.toArray('.pair');
   let L2;
   const layout=()=>{
-    const W=innerWidth,H=innerHeight,m=W<700,cols=m?2:5,pw=pairs[0].offsetWidth,ph=pairs[0].offsetHeight;
-    const gx=m?12:26,gy=m?12:26,rows=Math.ceil(pairs.length/cols),tw=cols*pw+(cols-1)*gx,th=rows*ph+(rows-1)*gy;
-    const sc=Math.min(1,(H*.72)/th,(W*.92)/tw);
+    const W=innerWidth,H=innerHeight,m=W<=760,cols=m?2:5,n=m?6:pairs.length,pw=pairs[0].offsetWidth,ph=pairs[0].offsetHeight;
+    const gx=m?14:26,gy=m?14:26,rows=Math.ceil(n/cols),tw=cols*pw+(cols-1)*gx,th=rows*ph+(rows-1)*gy;
+    const sc=m?Math.min(1,(H-176)/th,(W-40)/tw):Math.min(1,(H*.72)/th,(W*.92)/tw);
     let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
     L2=pairs.map((p,i)=>{const c=i%cols,r=Math.floor(i/cols);
-      return {gx:(-tw/2+c*(pw+gx)+pw/2)*sc-pw/2,gy:(-th/2+r*(ph+gy)+ph/2)*sc-ph/2-(m?24:34),sc,
-        sx:(rnd()-.5)*W*.92-pw/2,sy:(rnd()-.5)*H*.86-ph/2,sr:(rnd()-.5)*40,ss:(m?.55:.65)+rnd()*.45}});
+      return {gx:(-tw/2+c*(pw+gx)+pw/2)*sc-pw/2,gy:(-th/2+r*(ph+gy)+ph/2)*sc-ph/2-(m?50:34),sc,
+        /* móvil: 3 parejas arriba y 3 abajo, para que el título se lea limpio */
+        ...(m?{sx:(i%3-1)*W*.36+(rnd()-.5)*20-pw/2,sy:(i<3?-1:1)*H*((i<3?.29:.27)+(i%3===1?(i<3?.07:.03):0)+rnd()*.03)-ph/2,sr:(rnd()-.5)*26,ss:.62+rnd()*.1}
+        :{sx:(rnd()-.5)*W*.92-pw/2,sy:(rnd()-.5)*H*.86-ph/2,sr:(rnd()-.5)*40,ss:.65+rnd()*.45})}});
   };
   layout();
   const ct=g.timeline({scrollTrigger:{trigger:'#collage',start:'top top',end:'+=170%',pin:true,scrub:.8,invalidateOnRefresh:true}});
@@ -429,7 +431,7 @@ addEventListener('site:ready',()=>{
       cx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
     function tick(){cur+=(target-cur)*.18;if(Math.abs(target-cur)<.05)cur=target;draw();raf=Math.abs(target-cur)>.05?requestAnimationFrame(tick):0}
     function load(){if(loaded)return;loaded=true;
-      for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.src=base+String(i+1).padStart(3,'0')+'.webp';
+      for(let i=0;i<N;i++){if(innerWidth<=760&&i%2&&i<N-1)continue;/* móvil: la mitad de fotogramas, la mitad de datos */const im=new Image();im.decoding='async';im.src=base+String(i+1).padStart(3,'0')+'.webp';
         if(i===0)im.onload=size;else im.onload=()=>{if(Math.abs(i-cur)<3){drawn=-1;draw()}};fr[i]=im}}
     new IntersectionObserver(([e])=>{if(e.isIntersecting)load()},{rootMargin:'120% 0px'}).observe(pv);
     addEventListener('resize',size);
