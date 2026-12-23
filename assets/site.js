@@ -2,10 +2,10 @@
   const LANG = (document.documentElement.lang || 'es').slice(0, 2);
   const B = LANG === 'es' ? '' : '../';
   const T = {
-    es: { nav: ['Inicio', 'Programa', 'Resultados', 'Sobre mí', 'Recursos gratis', 'Preguntas'], start: 'Empieza', menu: 'Menú', close: 'Cerrar', prog: 'Programa 1:1 de pérdida de grasa', foot: 'Programa 1:1 para perder grasa y quitarte la barriga sin vivir en el gimnasio ni comer aburrido.', web: 'Web', follow: 'Sígueme', legal: 'Legal', l1: 'Aviso legal', l2: 'Privacidad', l3: 'Cookies', l4: 'Condiciones', test: '', adv: 'Asesoramiento online. No sustituye el consejo médico.', lang: 'Idioma' },
-    en: { nav: ['Home', 'Program', 'Results', 'About me', 'Free resources', 'FAQ'], start: 'Start', menu: 'Menu', close: 'Close', prog: '1:1 fat loss program', foot: '1:1 program to lose fat and get rid of your belly without living in the gym or eating boring food.', web: 'Site', follow: 'Follow me', legal: 'Legal', l1: 'Legal notice', l2: 'Privacy', l3: 'Cookies', l4: 'Terms', test: 'Test version: the legal texts will be published, reviewed, before launch.', adv: 'Online coaching. It does not replace medical advice.', lang: 'Language' },
-    it: { nav: ['Home', 'Programma', 'Risultati', 'Chi sono', 'Risorse gratis', 'Domande'], start: 'Inizia', menu: 'Menu', close: 'Chiudi', prog: 'Programma 1:1 di perdita di grasso', foot: 'Programma 1:1 per perdere grasso e togliere la pancia senza vivere in palestra né mangiare noioso.', web: 'Sito', follow: 'Seguimi', legal: 'Legale', l1: 'Note legali', l2: 'Privacy', l3: 'Cookie', l4: 'Condizioni', test: 'Versione di prova: i testi legali saranno pubblicati, revisionati, prima del lancio.', adv: 'Consulenza online. Non sostituisce il parere medico.', lang: 'Lingua' },
-    fr: { nav: ['Accueil', 'Programme', 'Résultats', 'À propos', 'Ressources gratuites', 'Questions'], start: 'Commence', menu: 'Menu', close: 'Fermer', prog: 'Programme 1:1 de perte de graisse', foot: 'Programme 1:1 pour perdre du gras et dire adieu au ventre sans vivre à la salle ni manger triste.', web: 'Site', follow: 'Suis-moi', legal: 'Légal', l1: 'Mentions légales', l2: 'Confidentialité', l3: 'Cookies', l4: 'Conditions', test: 'Version de test : les textes légaux seront publiés, relus, avant le lancement.', adv: 'Accompagnement en ligne. Ne remplace pas un avis médical.', lang: 'Langue' },
+    es: { cta: 'Pedir plaza', nav: ['Inicio', 'Programa', 'Resultados', 'Sobre mí', 'Recursos gratis', 'Preguntas'], start: 'Empieza', menu: 'Menú', close: 'Cerrar', prog: 'Programa 1:1 de pérdida de grasa', foot: 'Programa 1:1 para perder grasa y quitarte la barriga sin vivir en el gimnasio ni comer aburrido.', web: 'Web', follow: 'Sígueme', legal: 'Legal', l1: 'Aviso legal', l2: 'Privacidad', l3: 'Cookies', l4: 'Condiciones', test: '', adv: 'Asesoramiento online. No sustituye el consejo médico.', lang: 'Idioma' },
+    en: { cta: 'Get your spot', nav: ['Home', 'Program', 'Results', 'About me', 'Free resources', 'FAQ'], start: 'Start', menu: 'Menu', close: 'Close', prog: '1:1 fat loss program', foot: '1:1 program to lose fat and get rid of your belly without living in the gym or eating boring food.', web: 'Site', follow: 'Follow me', legal: 'Legal', l1: 'Legal notice', l2: 'Privacy', l3: 'Cookies', l4: 'Terms', test: 'Test version: the legal texts will be published, reviewed, before launch.', adv: 'Online coaching. It does not replace medical advice.', lang: 'Language' },
+    it: { cta: 'Richiedi il tuo posto', nav: ['Home', 'Programma', 'Risultati', 'Chi sono', 'Risorse gratis', 'Domande'], start: 'Inizia', menu: 'Menu', close: 'Chiudi', prog: 'Programma 1:1 di perdita di grasso', foot: 'Programma 1:1 per perdere grasso e togliere la pancia senza vivere in palestra né mangiare noioso.', web: 'Sito', follow: 'Seguimi', legal: 'Legale', l1: 'Note legali', l2: 'Privacy', l3: 'Cookie', l4: 'Condizioni', test: 'Versione di prova: i testi legali saranno pubblicati, revisionati, prima del lancio.', adv: 'Consulenza online. Non sostituisce il parere medico.', lang: 'Lingua' },
+    fr: { cta: 'Demander ma place', nav: ['Accueil', 'Programme', 'Résultats', 'À propos', 'Ressources gratuites', 'Questions'], start: 'Commence', menu: 'Menu', close: 'Fermer', prog: 'Programme 1:1 de perte de graisse', foot: 'Programme 1:1 pour perdre du gras et dire adieu au ventre sans vivre à la salle ni manger triste.', web: 'Site', follow: 'Suis-moi', legal: 'Légal', l1: 'Mentions légales', l2: 'Confidentialité', l3: 'Cookies', l4: 'Conditions', test: 'Version de test : les textes légaux seront publiés, relus, avant le lancement.', adv: 'Accompagnement en ligne. Ne remplace pas un avis médical.', lang: 'Langue' },
   }[LANG] || null;
   const L = T;
   const PAGES = ['index.html', 'programa.html', 'resultados.html', 'sobre-mi.html', 'recursos.html', 'preguntas.html'].map((f, i) => [f, L.nav[i]]);
@@ -64,6 +64,21 @@
     <div class="big" aria-hidden="true">JORDI SARRIÓ</div>
     <div class="legal" id="legal"><span>© 2026 Jordi Sarrió</span><span>${L.adv}</span></div></div>`;
   document.body.append(ft);
+
+  /* móvil: botón de pedir plaza siempre a mano. No sale en la portada, ni donde ya hay otro botón igual, ni en el formulario o las páginas legales */
+  if (matchMedia('(max-width:760px)').matches && PAGES.some(([f]) => f === here)) {
+    const cb = document.createElement('a');
+    cb.className = 'btn cta-m'; cb.href = 'aplicar.html'; cb.innerHTML = `${L.cta}<i>${arrow}</i>`;
+    document.body.append(cb);
+    const no = [...document.querySelectorAll('.hero,.phx,.collage,.close'), ft];
+    let on = false, tk = false;
+    const upd = () => { tk = false; const y = innerHeight - 40;
+      const v = scrollY > innerHeight * .6 && !no.some(e => { const r = (e.parentElement.classList.contains('pin-spacer') ? e.parentElement : e).getBoundingClientRect(); return r.top < y && r.bottom > y - 60; });
+      if (v !== on) { on = v; cb.classList.toggle('on', v); document.body.classList.toggle('cta-on', v); cb.tabIndex = v ? 0 : -1; } };
+    cb.tabIndex = -1;
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+    addEventListener('resize', upd); 
+  }
 
   /* cortina entre páginas */
   const cu = document.createElement('div');

@@ -512,3 +512,14 @@ body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
   body.menu .fb,body.menu .shint{opacity:0;pointer-events:none;animation:none}
 }
 @media(max-width:760px){body .dial{aspect-ratio:1/.98;margin-top:6px}body .dial img{width:54%}}
+
+/* botón fijo de pedir plaza (solo móvil) */
+.cta-m{display:none}
+@media(max-width:760px){
+  .btn.cta-m{display:flex;position:fixed;z-index:78;left:var(--pad);right:80px;bottom:calc(14px + env(safe-area-inset-bottom));height:54px;padding-left:22px;justify-content:space-between;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 34px -14px rgba(0,0,0,.75);transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none;transition:transform .55s var(--ease),opacity .3s}
+  .btn.cta-m i{width:38px;height:38px}
+  .btn.cta-m.on{transform:none;opacity:1;pointer-events:auto}
+  .btn.cta-m.on:active{transform:scale(.98)}
+  body.cta-on .fb-tip{right:4px;bottom:72px;border-radius:14px 14px 4px 14px}
+  body.menu .btn.cta-m,body:has(.fb.open) .btn.cta-m{opacity:0;pointer-events:none}
+}
