@@ -511,3 +511,4 @@ body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
   .hd .lng~.mbtn{margin-left:0}
   body.menu .fb,body.menu .shint{opacity:0;pointer-events:none;animation:none}
 }
+@media(max-width:760px){body .dial{aspect-ratio:1/.98;margin-top:6px}body .dial img{width:54%}}
