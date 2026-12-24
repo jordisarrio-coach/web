@@ -523,3 +523,6 @@ body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
   body.cta-on .fb-tip{right:4px;bottom:72px;border-radius:14px 14px 4px 14px}
   body.menu .btn.cta-m,body:has(.fb.open) .btn.cta-m{opacity:0;pointer-events:none}
 }
+
+.pre{padding:40px var(--pad,24px);color:var(--t3);font-size:15px;line-height:2}.pre a{color:var(--t2)}
+@media(max-width:760px){.gd p,.gd li{font-size:17px}.gd .corto{padding:22px 20px}.gd .corto p{font-size:18px}.gd figure{gap:8px}.gd th,.gd td{font-size:15.5px;padding-right:10px}}
