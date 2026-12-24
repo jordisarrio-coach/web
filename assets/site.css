@@ -526,3 +526,5 @@ body.menu .hd.onlight .lbtn{background:rgba(255,255,255,.08);color:#f4f4f2}
 
 .pre{padding:40px var(--pad,24px);color:var(--t3);font-size:15px;line-height:2}.pre a{color:var(--t2)}
 @media(max-width:760px){.gd p,.gd li{font-size:17px}.gd .corto{padding:22px 20px}.gd .corto p{font-size:18px}.gd figure{gap:8px}.gd th,.gd td{font-size:15.5px;padding-right:10px}}
+
+@media(min-width:761px){.ft .legal{padding-right:110px}}

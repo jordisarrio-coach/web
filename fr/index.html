@@ -26,7 +26,7 @@
 <title>Coaching en ligne pour perdre du gras | Jordi Sarrió</title>
 <meta name="description" content="Coaching en ligne de force et nutrition depuis Valence. Programme 1:1 de 6 mois pour perdre du gras et du ventre, avec un bilan chaque semaine.">
 <link rel="preload" href="../assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=1798122381">
+<link rel="stylesheet" href="../assets/site.css?v=1798123847">
 <style>
 /* ===== portada: piloto → detrás del cambio ===== */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:var(--lt);color:var(--k)}
@@ -266,7 +266,7 @@ html:not([lang=es]) .hero h1{font-size:clamp(52px,5.9vw,124px)}
     <div class="head"><h2 class="h2 lines"><span class="ln"><span>Quatre piliers</span></span><span class="ln"><span class="y">Zéro extrême</span></span></h2><p class="fade">Pas de régimes impossibles ni de vie à la salle. Un système qui s’adapte à ta vie et que tu peux garder une fois qu’on a fini.</p></div>
     <ol class="pil">
       <li><span class="n">01</span><h3>Musculation</h3><p>3–4 séances par semaine avec une vraie progression. Chaque série a sa raison.</p>
-        <figure class="pv"><video src="../assets/fuerza.mp4" poster="../assets/fuerza-poster.webp" muted loop playsinline autoplay preload="metadata" aria-label="Jordi à l’entraînement : une répétition de six exercices"></video></figure></li>
+        <figure class="pv"><video src="../assets/fuerza-v2.mp4" poster="../assets/fuerza-poster-v2.webp" muted loop playsinline autoplay preload="metadata" aria-label="Jordi à l’entraînement : une répétition de plusieurs exercices"></video></figure></li>
       <li><span class="n">02</span><h3>Alimentation flexible</h3><p>Tu manges ce que tu aimes, ajusté à ton objectif, avec des options équivalentes pour ne jamais t’ennuyer.</p>
         <figure class="pv food" aria-label="Vraies photos de mes repas, cheat meals compris"><img src="../assets/food3/p01.webp" alt="" loading="lazy"><img src="../assets/food3/p02.webp" alt="" loading="lazy"><img src="../assets/food3/p03.webp" alt="" loading="lazy"><img src="../assets/food3/p04.webp" alt="" loading="lazy"><img src="../assets/food3/p05.webp" alt="" loading="lazy"><img src="../assets/food3/p06.webp" alt="" loading="lazy"><img src="../assets/food3/p07.webp" alt="" loading="lazy"><img src="../assets/food3/p08.webp" alt="" loading="lazy"><img src="../assets/food3/p09.webp" alt="" loading="lazy"><img src="../assets/food3/p10.webp" alt="" loading="lazy"></figure></li>
       <li><span class="n">03</span><h3>Compléments</h3><p>Seulement ce qui est prouvé et utile pour toi. Pas un euro gaspillé.</p>
@@ -329,7 +329,7 @@ html:not([lang=es]) .hero h1{font-size:clamp(52px,5.9vw,124px)}
 <script src="../assets/vendor/gsap.min.js"></script>
 <script src="../assets/vendor/ScrollTrigger.min.js"></script>
 <script src="../assets/vendor/lenis.min.js"></script>
-<script src="../assets/site.js?v=1798122381"></script>
+<script src="../assets/site.js?v=1798123847"></script>
 <script>
 {
 const {reduce}=window.SITE;const g=window.gsap;
@@ -388,31 +388,41 @@ addEventListener('site:ready',()=>{
   tl.eventCallback('onUpdate',()=>g.set('#card',{pointerEvents:tl.progress()>.55?'auto':'none'}));
 
   /* tendencia del peso: la línea se dibuja y las fases entran */
-  {const dl=document.querySelector('#trend .draw'),L=dl.getTotalLength();dl.style.strokeDasharray=L;dl.style.strokeDashoffset=L;
-   g.to(dl,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#trend',start:'top 85%',end:'top 35%',scrub:.6}});
-   g.from('#trend .dot',{scale:0,duration:.6,ease:'back.out(2.2)',stagger:.18,scrollTrigger:{trigger:'#trend',start:'top 75%'}});
+  {const dl=document.querySelector('#trend .draw'),o={p:0};let L=1;
+   /* la longitud se mide en pantalla: el dibujo se estira a lo ancho y el largo "de fábrica" no coincide */
+   const measure=()=>{const m=dl.getScreenCTM(),T=dl.getTotalLength();let q=null;L=0;for(let i=0;i<=160;i++){const a=dl.getPointAtLength(T*i/160).matrixTransform(m);if(q)L+=Math.hypot(a.x-q.x,a.y-q.y);q=a}L+=2;dl.style.strokeDasharray=L+' '+(L+20);paint()};
+   const paint=()=>{dl.style.strokeDashoffset=L*(1-o.p);dl.style.opacity=o.p>.002?1:0};
+   measure();window.ScrollTrigger.addEventListener('refresh',measure);
+   const wt=g.timeline({scrollTrigger:{trigger:'#trend',start:'top 82%',end:'top 38%',scrub:.6}});
+   wt.to(o,{p:1,duration:1,ease:'none',onUpdate:paint},0);
+   /* cada número aparece cuando la línea llega a él */
+   g.utils.toArray('#trend .dot').forEach((d,i)=>wt.from(d,{scale:0,duration:.1,ease:'back.out(2.2)'},[0,.3,.6,.92][i]));}
+  {
    g.from('.phases li',{y:70,opacity:0,duration:1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.phases',start:'top 85%'}});
    g.utils.toArray('.phases figure img').forEach(im=>g.fromTo(im,{scale:1.2},{scale:1,ease:'none',scrollTrigger:{trigger:im,start:'top bottom',end:'bottom 40%',scrub:true}}));}
 
   /* collage disperso → ordenado */
   const pairs=g.utils.toArray('.pair');
-  let L2;
+  let L2;const m0=()=>innerWidth<=760;
   const layout=()=>{
     const W=innerWidth,H=innerHeight,m=W<=760,cols=m?2:5,n=m?6:pairs.length,pw=pairs[0].offsetWidth,ph=pairs[0].offsetHeight;
     const gx=m?14:26,gy=m?14:26,rows=Math.ceil(n/cols),tw=cols*pw+(cols-1)*gx,th=rows*ph+(rows-1)*gy;
-    const sc=m?Math.min(1,(H-176)/th,(W-40)/tw):Math.min(1,(H*.72)/th,(W*.92)/tw);
+    const sc=m?Math.min(1,(H-176)/th,(W-40)/tw):Math.min(1.2,(H*.7)/th,(W*.92)/tw);
+    /* ordenador: 5 parejas por encima del título y 5 por debajo, cada una en su columna */
+    const tb=document.querySelector('#collage .ttl>div').offsetHeight,free=(H-tb)/2,s0=Math.min(.95,(free-26)/(ph*1.14),W/cols*.84/pw);
     let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
     L2=pairs.map((p,i)=>{const c=i%cols,r=Math.floor(i/cols);
       return {gx:(-tw/2+c*(pw+gx)+pw/2)*sc-pw/2,gy:(-th/2+r*(ph+gy)+ph/2)*sc-ph/2-(m?50:34),sc,
         /* móvil: 3 parejas arriba y 3 abajo, para que el título se lea limpio */
         ...(m?{sx:(i%3-1)*W*.36+(rnd()-.5)*20-pw/2,sy:(i<3?-1:1)*H*((i<3?.29:.27)+(i%3===1?(i<3?.07:.03):0)+rnd()*.03)-ph/2,sr:(rnd()-.5)*26,ss:.62+rnd()*.1}
-        :{sx:(rnd()-.5)*W*.92-pw/2,sy:(rnd()-.5)*H*.86-ph/2,sr:(rnd()-.5)*40,ss:.65+rnd()*.45})}});
+        :{sx:(c-2)*W*.196-pw/2,sy:(r?1:-1)*(H/2-free/2+(c%2?-6:6))-ph/2,sr:[-9,6,-4,8,-7,7,-6,5,-8,9][i],ss:s0*(c%2?.94:1)})}});
   };
   layout();
   const ct=g.timeline({scrollTrigger:{trigger:'#collage',start:'top top',end:'+=170%',pin:true,scrub:.8,invalidateOnRefresh:true}});
-  ct.fromTo(pairs,{x:i=>L2[i].sx,y:i=>L2[i].sy,rotate:i=>L2[i].sr,scale:i=>L2[i].ss},{x:i=>L2[i].gx,y:i=>L2[i].gy,rotate:0,scale:i=>L2[i].sc,duration:1,ease:'power2.inOut',stagger:{each:.025,from:'random'}},.15)
-    .to('#collage .ttl',{opacity:0,scale:.9,duration:.45},.3)
-    .to('#collage .after',{opacity:1,duration:.3},1.05)
+  ct.fromTo(pairs,{x:i=>L2[i].sx,y:i=>L2[i].sy,rotate:i=>L2[i].sr,scale:i=>L2[i].ss},{x:i=>L2[i].gx,y:i=>L2[i].gy,rotate:0,scale:i=>L2[i].sc,duration:1,ease:'power2.inOut',stagger:m0()?{each:.025,from:'random'}:{each:.03,from:'center'}},m0()?.15:.35)
+    .to('#collage .ttl',{opacity:0,scale:.9,duration:m0()?.45:.3},m0()?.3:.2)
+    .to('#collage .after',{opacity:1,duration:.3},m0()?1.05:1.3)
+    .fromTo('#collage .note',{opacity:()=>m0()?1:0},{opacity:1,duration:.3},m0()?1.05:1.3)
     .to({},{duration:.3});
   window.ScrollTrigger.addEventListener('refreshInit',layout);
 
